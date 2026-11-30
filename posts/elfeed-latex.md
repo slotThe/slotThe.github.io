@@ -1,7 +1,9 @@
 ---
 title: LaTeX Previews for Elfeed
 date: 2026-11-09
+last-modified: 2026-11-11
 tags: emacs
+no-toc: true
 og-description: Adjusting Org's new LaTeX preview system for elfeed.
 ---
 
