@@ -72,18 +72,18 @@ Let’s hack it into elfeed.
 <p></p>
 While its creator seems to <a href="https://nullprogram.com/blog/2026/04/26/">disagree</a>,
 I still believe that <a href="https://github.com/emacs-elfeed/elfeed">elfeed</a> is by far the best feed reader in existence.<!--
---><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote">Certainly better than a vibecoded C++ GUI thing…</div><!--
+--><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Certainly better than a vibecoded C++ GUI thing…<span class="sidenote-close">]]</span></div><!--
 -->
 As RSS feeds are so static, it also feels like the ideal candidate to get a feeling for adapting <code>org-latex-preview</code> to other major modes.<!--
---><label for="sn-1" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="sidenote">Not that it makes much of a difference; the <span class="small-caps">api</span> as I see it is essentially plug-and-play.</div><!--
+--><label for="sn-1" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Not that it makes much of a difference; the <span class="small-caps">api</span> as I see it is essentially plug-and-play.<span class="sidenote-close">]]</span></div><!--
 -->
 <p></p>
 Previewing LaTeX is quite important when one is subscribed to arXiv’s feeds,<!--
---><label for="sn-2" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="sidenote">If you can <a href="https://arxiv.org/stats/monthly_submissions">stomach the arXiv in 2026</a>, that is.
+--><label for="sn-2" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>If you can <a href="https://arxiv.org/stats/monthly_submissions">stomach the arXiv in 2026</a>, that is.
 I know enough people who’ve just given up at this point,
 and are just scanning whose name they recognise.
 While this usually <em>is</em> a good way to filter out slop, it’s honestly quite <span class="nowrap">worrying—</span><!--
-  -->but that’s not what this post is supposed to be about, so let’s stop here.</div><!--
+  -->but that’s not what this post is supposed to be about, so let’s stop here.<span class="sidenote-close">]]</span></div><!--
 -->
 as titles and descriptions obviously contain maths sometimes:
 <p>
@@ -97,7 +97,7 @@ The only function that we’ll need to get these previews working is <code>org-l
 It has two mandatory arguments, <code>processing-type</code> and <code>entries</code>.
 The latter is just a list of buffer positions <code>(beg end)</code> in which to find the LaTeX fragments,
 while the former sets the type of transformation you want to use.<!--
---><label for="sn-3" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="sidenote"><code>dvisvgm</code>, <code>dvipng</code>, or <code>imagemagick</code>, at the time of writing.</div><!--
+--><label for="sn-3" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span><code>dvisvgm</code>, <code>dvipng</code>, or <code>imagemagick</code>, at the time of writing.<span class="sidenote-close">]]</span></div><!--
 -->
 This means that the main thing we have to do is to collect all of the fragments:
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">elfeed-latex-preview</span><span class="w"> </span><span class="p">()</span>
@@ -121,9 +121,9 @@ The <code>cl-loop</code> code is so close to natural language that I feel like i
 The only thing that’s slightly tricky is that Org doesn’t really recognise constructs of the form <code>$x$-y</code> as valid
 <span class="nowrap">LaTeX—</span>as far as I know because it conflicts with one of its million syntax rules.
 To hack around this, as I still want to use <code>org-latex-regexps</code>,<!--
---><label for="sn-4" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="sidenote">Yes, the subset of TeX allowed in arXiv titles and descriptions is so minimal that one could probably get away with manually curated regexps.
+--><label for="sn-4" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Yes, the subset of TeX allowed in arXiv titles and descriptions is so minimal that one could probably get away with manually curated regexps.
 However, this would result in more code, so this approach seems simpler.
-It also has the nice benefit that some people don’t care what the arXiv allows or not, and will use <code>\(…\)</code>-style brackets, even though those are not rendered on the website.</div><!--
+It also has the nice benefit that some people don’t care what the arXiv allows or not, and will use <code>\(…\)</code>-style brackets, even though those are not rendered on the website.<span class="sidenote-close">]]</span></div><!--
 -->
 we can treat the dash as punctuation while looking for fragments, since a punctuation character following the closing dollar is permitted.
 <p></p>

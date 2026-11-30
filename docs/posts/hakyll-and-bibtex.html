@@ -60,7 +60,7 @@
         <article>
     <div class="header">
       20th Jun 2023–9th Aug 2026
-        <span class="ws">  ·   <span title="3559 words">15 min read</span>   ·  </span>
+        <span class="ws">  ·   <span title="3560 words">15 min read</span>   ·  </span>
         <span class="ws"><a title="All pages tagged '#haskell'." href="../tags/haskell.html" rel="tag">#haskell</a>   <a title="All pages tagged '#hakyll'." href="../tags/hakyll.html" rel="tag">#hakyll</a></span>
       </div>
     <h1 class="post-title">Incorporating BibTeX into Hakyll</h1>
@@ -103,7 +103,7 @@ and to play around with it, of course!
 <span class="nowrap">Pandoc—</span>using the <a href="https://github.com/jgm/citeproc">citeproc</a> <span class="nowrap">library—</span>can
 make use of <a href="https://citationstyles.org/"><span class="small-caps">csl</span></a>,
 which is an <span class="small-caps">xml</span>-based formatting specification,<!--
---><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote">If you want some more information,
+--><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>If you want some more information,
 the format describes itself as
 <blockquote>
 <p></p>
@@ -117,7 +117,7 @@ notes and bibliographies, offering:
 <li>Infrastructure for style distribution and updating</li>
 <li>Thousands of freely available styles (Creative Commons <span class="small-caps">by-sa</span> licensed)</li>
 </ul>
-</blockquote></div><!--
+</blockquote><span class="sidenote-close">]]</span></div><!--
 -->
 in order to decide how the generated citations will be displayed.
 There are <em>a lot</em> of styles to choose from;
@@ -180,9 +180,9 @@ If you just want the code, however, the relevant commits are
 <a href="https://github.com/slotThe/slotThe.github.io/commit/62c6072243ee06d8df39813b7e35a6fd0ea1fe9d">here</a>,
 <a href="https://github.com/slotThe/slotThe.github.io/commit/c23b03522fcddca779f2a1e593a32b2e51284958">here</a>,
 and <a href="https://github.com/slotThe/slotThe.github.io/commit/f39352fd825ed6efad918de11b002734fdff03c4">here</a>.<!--
---><label for="sn-1" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="sidenote">While this style is good enough for now,
+--><label for="sn-1" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>While this style is good enough for now,
 it’s still not quite perfect;
-suggestions for other styles would be most welcome!</div><!--
+suggestions for other styles would be most welcome!<span class="sidenote-close">]]</span></div><!--
 -->
 <h2 id="simple-setup">Simple setup<a href="#simple-setup" class="floatleft sec-link">§</a></h2>
 <p></p>
@@ -286,10 +286,10 @@ instead of a separate compiler,
 I would really rather have a <a href="https://pandoc.org/filters.html">pandoc filter</a> for this feature.
 Briefly, filters are transformations of
 pandoc’s internal representation of a document’s structure.<!--
---><label for="sn-2" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="sidenote">As one can imagine, the use-cases for filters are manifold.
+--><label for="sn-2" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>As one can imagine, the use-cases for filters are manifold.
 From changing Hakyll’s default <a href="./pygmentising-hakyll.html" class="local-link">syntax highlighting</a>,
 to swapping out footnotes and producing this very <a href="./block-sidenotes.html" class="local-link">sidenote</a>,
-almost anything one can imagine is possible.</div><!--
+almost anything one can imagine is possible.<span class="sidenote-close">]]</span></div><!--
 -->
 This internal representation is encapsulated in the <code>Pandoc</code> type
 
@@ -472,14 +472,14 @@ The function to add a <code>References</code> heading in its place is swiftly wr
 </pre></div>
 <p></p>
 This can now be incorporated into <code>getTocCtx</code> in a straightforward manner:<!--
---><label for="sn-3" class="margin-toggle">⊕</label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-3" class="margin-toggle">⊕</label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 <p></p>
 󠀠
 <p></p>
 In the actual code,
 I also check for a <code>bib</code> boolean field,
 in order to decide whether this transformation should actually be applied.
-If you are interested in that, see the relevant <a href="https://github.com/slotThe/slotThe.github.io/commit/62c6072243ee06d8df39813b7e35a6fd0ea1fe9d">commit</a>.</div><!--
+If you are interested in that, see the relevant <a href="https://github.com/slotThe/slotThe.github.io/commit/62c6072243ee06d8df39813b7e35a6fd0ea1fe9d">commit</a>.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-haskell" style="padding-left: 1em;"><pre><span></span><span class="nf">getTocCtx</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">Context</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Compiler</span><span class="w"> </span><span class="p">(</span><span class="kt">Context</span><span class="w"> </span><span class="n">a</span><span class="p">)</span>
@@ -505,7 +505,7 @@ when the references start.
 Inserting a heading above that sounds like a plan.
 This can again be done using filters,
 this time inside our <code>processBib</code> function:<!--
---><label for="sn-4" class="margin-toggle">⊕</label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-4" class="margin-toggle">⊕</label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 <p></p>
 󠀠
 <p></p>
@@ -526,7 +526,7 @@ Via the
 instance,
 I seamlessly walk over all <code>Block</code>s in the <span class="small-caps">ast</span>
 and pick out the ones I’d like to change.
-Pretty neat if you ask me.</div><!--
+Pretty neat if you ask me.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-haskell" style="padding-left: 1em;"><pre><span></span><span class="nf">processBib</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">Item</span><span class="w"> </span><span class="kt">Pandoc</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="kt">Compiler</span><span class="w"> </span><span class="p">(</span><span class="kt">Item</span><span class="w"> </span><span class="kt">Pandoc</span><span class="p">)</span>
@@ -811,7 +811,7 @@ Plus, playing around with pandoc filters is always fun.
 <p></p>
 Especially the <code>my​{render​Pandoc,Pandoc​Compiler}​With​TransformM</code> functions
 <span class="nowrap">could—</span>with different names, of <span class="nowrap">course—</span>perhaps be contributed to upstream Hakyll.<!--
---><label for="sn-5" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-5" class="margin-toggle" /><div class="sidenote">If you’re reading this post in 2026, then you can now use <code>pandocItemCompilerWithTransformM</code>!</div><!--
+--><label for="sn-5" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-5" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>If you’re reading this post in 2026, then you can now use <code>pandocItemCompilerWithTransformM</code>!<span class="sidenote-close">]]</span></div><!--
 -->
 A variant of any of the <code>*PandocBiblio</code> functions
 that explicitly accepts a list of additional arguments
@@ -830,7 +830,7 @@ Some day, maybe.
 You’ll probably notice that the citation style I linked does not <em>quite</em> resemble BibTeX’s <code>alphabetic</code> style:
 instead of three letters for a single-author paper and one for a multi-author one, it instead uses four and two, respectively.
 I think this is quite ugly, but fixing it is a bit of an annoying task, as <code>citeproc</code> has lots of hard-coded internals it doesn’t really expose in a friendly way.<!--
---><label for="sn-6" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-6" class="margin-toggle" /><div class="sidenote">This is already noted in <a href="https://hackage-content.haskell.org/package/hakyll-4.17.0.0/docs/src/Hakyll.Web.Pandoc.Biblio.html#processPandocBiblio">processPandocBiblio</a>, and not much has improved since then.</div><!--
+--><label for="sn-6" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-6" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>This is already noted in <a href="https://hackage-content.haskell.org/package/hakyll-4.17.0.0/docs/src/Hakyll.Web.Pandoc.Biblio.html#processPandocBiblio">processPandocBiblio</a>, and not much has improved since then.<span class="sidenote-close">]]</span></div><!--
 -->
 <p></p>
 To fix this, we’ll have to slurp citations from the bibliography file, recreate what <code>citeproc</code>’s

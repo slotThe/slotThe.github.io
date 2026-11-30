@@ -75,8 +75,8 @@ Let’s write a <span class="small-caps">csv</span> parser in <a href="https://m
 Working my way towards a full blown <span class="small-caps">json</span> parser,
 I thought it might be a good idea to start with something simpler<!--
 --><span class="nowrap">—</span><a href="https://www.ietf.org/rfc/rfc4180.txt"><span class="small-caps">rfc</span> 4180</a> sounds like a good candidate.<!--
---><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote">For the sake of convenience, I will interpret the <span class="small-caps">rfc</span> somewhat loosely in places,
-though hopefully still implementing the gist of it.</div><!--
+--><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>For the sake of convenience, I will interpret the <span class="small-caps">rfc</span> somewhat loosely in places,
+though hopefully still implementing the gist of it.<span class="sidenote-close">]]</span></div><!--
 -->
 Plus, there is also a great reference implementation available in
 <a href="https://github.com/mlochbaum/bqn-libs/blob/master/csv.bqn">bqn-libs</a>.
@@ -129,13 +129,13 @@ Now, this was probably quite <span class="nowrap">fast—</span>if not, feel fre
 Let’s go through that last line more carefully, as it contains lots of important concepts for array-oriented parsing.
 <p></p>
 First, we create a depth scan according to all characters we’d like to split the string at:<!--
---><label for="sn-1" class="margin-toggle">⊕</label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="marginnote"><span class="small-caps">bqn</span> doesn’t actually escape non-double-quote characters in strings,
+--><label for="sn-1" class="margin-toggle">⊕</label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span><span class="small-caps">bqn</span> doesn’t actually escape non-double-quote characters in strings,
 but I’ve chosen to write <code>\n</code> here instead of a literal newline for readability.
 <p></p>
 Also, I will use
 <a href="https://mlochbaum.github.io/BQN/doc/couple.html">couple</a>
 quite a bit to visualise the different masks in relation to the original character array going in,
-in case you were wondering what that glyph meant.</div><!--
+in case you were wondering what that glyph meant.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-bqn" style="padding-left: 1em;"><pre><span></span><span class="w">    </span><span class="nv">inp</span><span class="o">≍</span><span class="w"> </span><span class="m">1</span><span class="o">+</span><span class="na">`</span><span class="nv">s</span>
@@ -209,12 +209,12 @@ Putting it all together, we have something like
 </pre></div>
 <p></p>
 which works as expected:<!--
---><label for="sn-2" class="margin-toggle">⊕</label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-2" class="margin-toggle">⊕</label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 <p></p>
 Since <span class="small-caps">bqn</span> doesn’t do escaping in strings,
 I make use of
 <a href="https://mlochbaum.github.io/BQN/doc/types.html#characters">character arithmetic</a>
-here, to represent the line feed by its decimal value.</div><!--
+here, to represent the line feed by its decimal value.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-bqn" style="padding-left: 1em;"><pre><span></span><span class="w">    </span><span class="o">CSV</span><span class="w"> </span><span class="s2">&quot;aaaa,b,c,d&quot;</span><span class="o">∾</span><span class="sr">(</span><span class="ss">@</span><span class="o">+</span><span class="m">10</span><span class="sr">)</span><span class="o">∾</span><span class="s2">&quot;e,f&quot;</span>
@@ -241,14 +241,14 @@ the first thing we need is to somehow figure out which characters are escaped.
 Thankfully, this turns out to be pretty <span class="nowrap">easy—</span>start in an unescaped setting,
 and then every time a quote is encountered, flip some “are we quoted yet?”-bit.
 In code, this can rather beautifully be expressed as a not-equal scan:<!--
---><label for="sn-3" class="margin-toggle">⊕</label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-3" class="margin-toggle">⊕</label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 <p></p>
 As you can see, escaping is… fun.
 Every character save a double quote is verbatim in <span class="small-caps">bqn</span> strings,
 and double quotes are also escaped using two of them in succession.
 This means that to input the <span class="small-caps">csv</span> <code>"a"</code>, one would write <code>"""a"""</code>,
 and for <code>"""a"",""b"""</code> we have the wonderful
-<code>"""""""a"""",""""b"""""""</code>.</div><!--
+<code>"""""""a"""",""""b"""""""</code>.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-bqn" style="padding-left: 1em;"><pre><span></span><span class="w">    </span><span class="nv">inp</span><span class="w"> </span><span class="kd">←</span><span class="w"> </span><span class="s2">&quot;a,&quot;&quot;b,&quot;&quot;&quot;&quot;b'&quot;&quot;&quot;&quot;,b''&quot;&quot;,c&quot;</span><span class="w">    </span><span class="c1"># a,&quot;b,&quot;&quot;b&quot;&quot;,b''&quot;,c</span>

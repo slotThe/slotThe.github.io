@@ -1,13 +1,11 @@
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-    git-intro = {
-      url = "git+https://gitlab.mn.tu-dresden.de/s0428072/git-introduction?submodules=1";
-      flake = false;
-    };
+    git-intro = {url="git+https://gitlab.mn.tu-dresden.de/s0428072/git-introduction?submodules=1"; flake=false;};
+    pandoc-sidenote = {url="git+https://codeberg.org/slotThe/pandoc-sidenote"; flake=false;};
   };
 
-  outputs = { nixpkgs, git-intro, ... }:
+  outputs = { nixpkgs, git-intro, pandoc-sidenote, ... }:
     let
       # Only care about actual Haskell source files; this improves caching
       # behaviour.
@@ -27,18 +25,12 @@
       system = "x86_64-linux";
       pkgs   = nixpkgs.legacyPackages.${system};
       hPkgs  = pkgs.haskellPackages.extend (self: super: {
-        site            = self.callCabal2nix "site" (haskellSourceFilter ./.) { };
-        pandoc-sidenote = self.callCabal2nixWithOptions "pandoc-sidenote"
-          (builtins.fetchGit {
-            url = "https://github.com/jez/pandoc-sidenote";
-            rev = "3658e7da9453fb6ab817d8eef5d1928cbcd3afbf";
-          })
-          "-f html-sidenotes"
-          { };
         hakyll = self.callCabal2nix "hakyll" (builtins.fetchGit {
           url = "https://github.com/jaspervdj/hakyll";
           rev = "86621ff29982dc4a85cddde3c80fe54295482b2e";
         }) {};
+        site = self.callCabal2nix "site" (haskellSourceFilter ./.) { };
+        pandoc-sidenote = self.callCabal2nixWithOptions "pandoc-sidenote" pandoc-sidenote "-f html-sidenotes" { };
       });
     in {
       # nix build

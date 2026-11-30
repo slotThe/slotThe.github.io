@@ -58,7 +58,7 @@
         <article>
     <div class="header">
       13th Apr 2025–8th Feb 2026
-        <span class="ws">  ·   <span title="2033 words">9 min read</span>   ·  </span>
+        <span class="ws">  ·   <span title="2035 words">9 min read</span>   ·  </span>
         <span class="ws"><a title="All pages tagged '#LaTeX'." href="../tags/LaTeX.html" rel="tag">#LaTeX</a></span>
       </div>
     <h1 class="post-title">Dissertation Typesetting Considerations</h1>
@@ -80,7 +80,7 @@
 </ul>
   </details>
 I just handed in my dissertation,<!--
---><label for="sn-0" class="margin-toggle">⊕</label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="marginnote">The thesis is available <a href="../dissertation.pdf" class="local-link">here</a>,
+--><label for="sn-0" class="margin-toggle">⊕</label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>The thesis is available <a href="../dissertation.pdf" class="local-link">here</a>,
 and you can also check out the <a href="https://github.com/slotThe/dissertation">full source code</a>.
 For more information, also check <a href="../research#theses" class="local-link">here</a>.
 <p></p>
@@ -88,7 +88,7 @@ This post is also available as an
 <a href="https://tug.org/TUGboat/tb46-3/tb144zorman-thesis.html">article</a>
 in <a href="https://tug.org/TUGboat/tb46-3/">TUGboat 46:3</a>.
 I’ve made the <a href="https://codeberg.org/slotThe/tb144">source code</a>
-for the LaTeX version available as well.</div><!--
+for the LaTeX version available as well.<span class="sidenote-close">]]</span></div><!--
 -->
 which is more or less the culmination of the last three and a half years of my (mathematical) life.
 While the maths itself is perhaps relatively inaccessible to the general public,
@@ -120,9 +120,9 @@ and
 <a href="https://ctan.org/pkg/koma-script"><span class="small-caps">koma</span>-script</a> (which features the <code>scrbook</code> class).
 In the end, memoir won solely because I found the manual more pleasant to read,
 and thus had an easier time customising things.<!--
---><label for="sn-1" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="sidenote">It is also much more extensive. Both manuals clock in at around 600 pages,
+--><label for="sn-1" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>It is also much more extensive. Both manuals clock in at around 600 pages,
 but the memoir manual is only about one class!
-There are also a bunch of concrete and extensive examples, which are very good to learn from.</div><!--
+There are also a bunch of concrete and extensive examples, which are very good to learn from.<span class="sidenote-close">]]</span></div><!--
 -->
 I also had the feeling that memoir laid a more heavy emphasis on typographical considerations,
 but this might be because I didn’t read the <span class="small-caps">koma</span>-script manual as closely.
@@ -136,7 +136,7 @@ This is especially true with a slightly larger font size,
 which is more or less mandatory if you have to print something in as big of a format as A4.
 <p></p>
 <!--
---><label for="sn-2" class="margin-toggle">⊕</label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="marginnote">The different default page layouts for A4 paper, taken from the memoir manual.</div><!--
+--><label for="sn-2" class="margin-toggle">⊕</label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>The different default page layouts for A4 paper, taken from the memoir manual.<span class="sidenote-close">]]</span></div><!--
 --><img class="pure-img" src="../images/phd-typesetting/memoir-pagelayout.webp" alt="The different page layouts that memoir offers: the default for a4paper, \medievalpage, \isopage, and \semiisopage.">
 <p></p>
 Being a little bit wider, it is also good for long-ish formulas and large-ish diagrams,
@@ -178,7 +178,7 @@ to use it just replace the call to <code>\chapterstyle</code> with a call to <co
 </pre></div>
 <h3 id="the-margin">The margin<a href="#the-margin" class="floatleft sec-link">§</a></h3>
 As you can probably tell from this website,<!--
---><label for="sn-3" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="sidenote">Unless you’re on mobile, I suppose.</div><!--
+--><label for="sn-3" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Unless you’re on mobile, I suppose.<span class="sidenote-close">]]</span></div><!--
 --> I <em>love</em> sidenotes.
 Sadly, this is about where one hits their first bump,
 in that memoir and the
@@ -322,7 +322,7 @@ in that the <code>\label</code> of the figure has to go inside of the caption:
 </pre></div>
 <p></p>
 However, I think the end result looks quite nice:<!--
---><label for="sn-4" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="sidenote">Additionally setup with the <code>caption</code> package:
+--><label for="sn-4" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Additionally setup with the <code>caption</code> package:
 
 <div class="highlight-tex" style="padding-left: 1em;"><pre><span></span><span class="k">\usepackage</span><span class="nb">{</span>caption<span class="nb">}</span>
 <span class="k">\captionsetup</span><span class="nb">{</span><span class="c">%</span>
@@ -330,7 +330,7 @@ However, I think the end result looks quite nice:<!--
   labelfont=footnotesize,<span class="c">%</span>
   textfont=scriptsize,<span class="c">%</span>
 <span class="nb">}</span>
-</pre></div></div><!--
+</pre></div><span class="sidenote-close">]]</span></div><!--
 -->
 <p></p>
 <img class="pure-img" src="../images/phd-typesetting/captions.webp" alt="Sidecaptions.">
@@ -417,7 +417,7 @@ Palatino, while not perfect, fares much better here:
 <p></p>
 As I didn’t want to manually check every occurrence of <em>f</em> at the end of a word and potentially add a thin space after it,
 the choice was forced upon me.<!--
---><label for="sn-5" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-5" class="margin-toggle" /><div class="sidenote"><em>Update on 2025-09-13</em>: I recently found out about the <code>mathic</code> option of the <code>mathtools</code> package,
+--><label for="sn-5" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-5" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span><em>Update on 2025-09-13</em>: I recently found out about the <code>mathic</code> option of the <code>mathtools</code> package,
 which applies some italics correction to the <code>\(…\)</code> inline maths environment.
 Using that, the above comparison becomes
 <p></p>
@@ -427,7 +427,7 @@ which looks much better in both cases!
 This means one again has the <span class="nowrap">power—</span>and <span class="nowrap">pain—</span>of choice.
 I still think that, for this kind of technical text,
 the look and feel of an old-style font such as Palatino just fits the general “vibe” better,
-but your mileage may vary.</div><!--
+but your mileage may vary.<span class="sidenote-close">]]</span></div><!--
 -->
 There are lots of knobs to turn with the <code>newpxtext</code> and <code>newpxmath</code> packages,
 the full code looks like this:
@@ -486,14 +486,14 @@ I added a little bit more
 to <span class="small-caps">small caps</span> and
 <a href="https://en.wikipedia.org/wiki/Hanging_punctuation">protrusion</a>
 to sub and superscripts:<!--
---><label for="sn-6" class="margin-toggle">⊕</label><input type="checkbox" id="sn-6" class="margin-toggle" /><div class="marginnote">Don’t forget the usual incantation to disable protrusion for the table of contents, though:
+--><label for="sn-6" class="margin-toggle">⊕</label><input type="checkbox" id="sn-6" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>Don’t forget the usual incantation to disable protrusion for the table of contents, though:
 
 <div class="highlight-tex" style="padding-left: 1em;"><pre><span></span><span class="k">\newcommand</span><span class="nb">{</span><span class="k">\TOC</span><span class="nb">}{</span>
   <span class="k">\microtypesetup</span><span class="nb">{</span>protrusion=false<span class="nb">}</span>
   <span class="k">\tableofcontents</span>
   <span class="k">\microtypesetup</span><span class="nb">{</span>protrusion=true<span class="nb">}</span>
 <span class="nb">}</span>
-</pre></div></div><!--
+</pre></div><span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-tex" style="padding-left: 1em;"><pre><span></span><span class="k">\usepackage</span><span class="na">[tracking=true,kerning=true]</span><span class="nb">{</span>microtype<span class="nb">}</span>
@@ -534,10 +534,10 @@ That is, instead of
 <img class="pure-img" src="../images/phd-typesetting/osf-citations.webp" alt="Citations use oldstyle figures, even though most of the citation is all upper case letters.">
 <p></p>
 we rather want<!--
---><label for="sn-7" class="margin-toggle">⊕</label><input type="checkbox" id="sn-7" class="margin-toggle" /><div class="marginnote">Also pictured:
+--><label for="sn-7" class="margin-toggle">⊕</label><input type="checkbox" id="sn-7" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>Also pictured:
 <a href="https://gwern.net/red">rubrication</a>
 and starting sections with a few bits of small caps,
-which I think I picked up from Edward Tufte.</div><!--
+which I think I picked up from Edward Tufte.<span class="sidenote-close">]]</span></div><!--
 -->
 <p></p>
 <img class="pure-img" src="../images/phd-typesetting/lining-citations.webp" alt="Citations using lining figures.">
@@ -587,7 +587,7 @@ Plus, using <code>cleveref</code> saves one from having to define many different
 <hr />
 <p></p>
 A general advice I <span class="nowrap">have—</span>and also got from an older PhD <span class="nowrap">student—</span>is to start early.<!--
---><label for="sn-8" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-8" class="margin-toggle" /><div class="sidenote">Thanks, Florian!</div><!--
+--><label for="sn-8" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-8" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Thanks, Florian!<span class="sidenote-close">]]</span></div><!--
 -->
 Even just streamlining and unifying notation takes more time than one thinks,
 especially if one also cares at least an epsilon about typography.

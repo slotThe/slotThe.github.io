@@ -100,7 +100,7 @@ leverage somehow.
 For this post, I’ll concentrate on “literate blog posts”, in the sense
 of <a href="https://en.wikipedia.org/wiki/Literate_programming">literate
 programming</a>.<!--
---><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote"><a href="https://wiki.haskell.org/index.php?title=Literate_programming">Some languages</a> even have extra support for this!</div><!--
+--><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span><a href="https://wiki.haskell.org/index.php?title=Literate_programming">Some languages</a> even have extra support for this!<span class="sidenote-close">]]</span></div><!--
 -->
 Basically, this is about having executable code blocks interspersed with
 prose, explaining what’s going on, with the niceties that later code
@@ -126,7 +126,7 @@ peruse the resulting <a href="https://codeberg.org/slotThe/ob-bqn">ob-bqn.el</a>
 <h2 id="babel">Babel<a href="#babel" class="floatleft sec-link">§</a></h2>
 <p></p>
 <!--
---><label for="sn-1" class="margin-toggle">⊕</label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="marginnote">If you already know what Org Babel is, feel free to skip to <a href="#repl-blocks"><span class="small-caps">repl</span> blocks</a>.</div><!--
+--><label for="sn-1" class="margin-toggle">⊕</label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>If you already know what Org Babel is, feel free to skip to <a href="#repl-blocks"><span class="small-caps">repl</span> blocks</a>.<span class="sidenote-close">]]</span></div><!--
 -->You can think of <a href="https://orgmode.org/worg/org-contrib/babel/intro.html">Org
 Babel</a> as a bit
 like <a href="https://jupyter.org/">Jupyter Notebooks</a>, but for any language,
@@ -142,7 +142,7 @@ going to focus on basic evaluation, as well as exporting. For example,
 <p></p>
 will, upon executing the fantastically named <code>org-ctrl-c-ctrl-c</code> with
 <code>C-c C-c</code>, yield a results block underneath it.<!--
---><label for="sn-2" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="sidenote">The <code>:results output</code> directive is an additional instruction to Org, which returns whatever is displayed on stdout. By default, Org wraps your code in a function, calls that function, and displays the return value. If one uses IO, this obviously doesn’t really display what one wants.</div><!--
+--><label for="sn-2" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>The <code>:results output</code> directive is an additional instruction to Org, which returns whatever is displayed on stdout. By default, Org wraps your code in a function, calls that function, and displays the return value. If one uses IO, this obviously doesn’t really display what one wants.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-org" style="padding-left: 1em;"><pre><span></span><span class="nn">#+RESULTS:</span>
@@ -153,8 +153,8 @@ In the very unlikely case that you’re using a language that’s not
 covered by an existing Babel package, either
 <a href="https://orgmode.org/worg/org-contrib/babel/languages/index.html">officially</a>
 or on some random repository,<!--
---><label for="sn-3" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="sidenote">I’ve not seen this happen for any language I know, btw,
-though if you wander too far outside of the mainstream you might have to go hunting inside of other people’s configurations instead of just searching on {NonGnu,M}<span class="small-caps">elpa</span>.</div><!--
+--><label for="sn-3" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>I’ve not seen this happen for any language I know, btw,
+though if you wander too far outside of the mainstream you might have to go hunting inside of other people’s configurations instead of just searching on {NonGnu,M}<span class="small-caps">elpa</span>.<span class="sidenote-close">]]</span></div><!--
 --> it’s actually pretty easy to write a
 package yourself. All that’s needed is an <code>org-babel-execute:«lang»</code>
 function, which tells Org how to evaluate code for your language, and
@@ -274,7 +274,7 @@ For exporting from Org to <span class="small-caps">gfm</span> there’s already
 <a href="https://github.com/larstvei/ox-gfm">ox-gfm.el</a>. This already does the
 bulk of the work; however, it’s not quite specialised enough for my
 purposes, and does seem to be abandoned.<!--
---><label for="sn-4" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="sidenote">Or just feature complete, I can’t tell.</div><!--
+--><label for="sn-4" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Or just feature complete, I can’t tell.<span class="sidenote-close">]]</span></div><!--
 --> As such, I decided to fork
 it, and hack in some changes myself.
 <h3 id="headers">Headers<a href="#headers" class="floatleft sec-link">§</a></h3>
@@ -292,7 +292,7 @@ tags: emacs
 <p></p>
 Defining an export backend based on another one is done using the
 <code>org-export-define-derived-backend</code> function.<!--
---><label for="sn-5" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-5" class="margin-toggle" /><div class="sidenote">There are so many export backends that this will essentially always be the case when defining a new one. Your file format is not as unique as you think it is.</div><!--
+--><label for="sn-5" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-5" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>There are so many export backends that this will essentially always be the case when defining a new one. Your file format is not as unique as you think it is.<span class="sidenote-close">]]</span></div><!--
 --> It takes a name, the
 parent it builds on, and a handful of keyword arguments that describe
 how the two differ. Everything the parent already knows how to translate
@@ -323,7 +323,7 @@ add to the existing backend derivation:
 </pre></div>
 <p></p>
 Some of hakyll’s metadata fields weren’t known to Org,<!--
---><label for="sn-6" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-6" class="margin-toggle" /><div class="sidenote">Not the case for <code>:title</code> or <code>:date</code>; even though I’m using them later on, Org already knows about their existence.</div><!--
+--><label for="sn-6" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-6" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Not the case for <code>:title</code> or <code>:date</code>; even though I’m using them later on, Org already knows about their existence.<span class="sidenote-close">]]</span></div><!--
 --> and for
 translating this into a <span class="small-caps">yaml</span>-style header at the top of the document, we
 need to add a function to translate the <em>template</em> of an Org document.
@@ -339,7 +339,7 @@ the key under which the value ends up in the export <code>info</code> plist;
 <code>BEHAVIOR</code> tells Org how to handle a single option having multiple
 values, if any. The builtin <code>split</code> already does exactly what I want for
 <code>tags</code>,<!--
---><label for="sn-7" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-7" class="margin-toggle" /><div class="sidenote">This allows several tags to just be specified by comma separation: <code>#+tags: array-lang, c, k</code>.</div><!--
+--><label for="sn-7" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-7" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>This allows several tags to just be specified by comma separation: <code>#+tags: array-lang, c, k</code>.<span class="sidenote-close">]]</span></div><!--
 --> and for the others I’m fine with the default behaviour,
 which is overwriting.
 <p></p>

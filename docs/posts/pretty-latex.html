@@ -56,7 +56,7 @@
         <article>
     <div class="header">
       10th Sep 2023–15th Oct 2023
-        <span class="ws">  ·   <span title="1605 words">7 min read</span>   ·  </span>
+        <span class="ws">  ·   <span title="1608 words">7 min read</span>   ·  </span>
         <span class="ws"><a title="All pages tagged '#emacs'." href="../tags/emacs.html" rel="tag">#emacs</a></span>
       </div>
     <h1 class="post-title">Prettifying LaTeX Buffers</h1>
@@ -90,7 +90,7 @@ I encourage you to just issue an <code>M-x prettify-symbols-mode RET</code> in a
 The default <code>prettify-symbols-alist</code> that e.g. AUCTeX provides already includes a lot of symbols.
 For the uninitiated,
 it would display a buffer like this<!--
---><label for="sn-0" class="margin-toggle">⊕</label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="marginnote">If you don’t have AUCTeX installed for some reason<!--
+--><label for="sn-0" class="margin-toggle">⊕</label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>If you don’t have AUCTeX installed for some reason<!--
   --><span class="nowrap">—</span>why are you reading <span class="nowrap">this?—</span><!--
   -->then trying out the following snippet might also get the message across:
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nv">add-hook</span>
@@ -99,7 +99,7 @@ it would display a buffer like this<!--
 <span class="w">   </span><span class="p">(</span><span class="nb">setq-local</span><span class="w"> </span><span class="nv">prettify-symbols-alist</span>
 <span class="w">               </span><span class="o">'</span><span class="p">((</span><span class="s">&quot;lambda&quot;</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="sc">?λ</span><span class="p">)))</span>
 <span class="w">   </span><span class="p">(</span><span class="nv">prettify-symbols-mode</span><span class="p">)))</span>
-</pre></div></div><!--
+</pre></div><span class="sidenote-close">]]</span></div><!--
 -->
 <p></p>
 <img class="pure-img" style="padding-left: 1em" src="../images/pretty-latex/no-pretty-symbols.webp" alt="Definition of the Day convolution without prettify-symbols-mode enabled">
@@ -138,8 +138,8 @@ Naturally<!--
 -->substituting one symbol for another is not all that <code>prettify-symbols-mode</code> has to offer.
 Digging into the documentation of <code>prettify-symbols-alist</code>,
 the second entry of the cons pair can be<!--
---><label for="sn-1" class="margin-toggle">⊕</label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="marginnote">The citation itself is from the documentation of <code>compose-region</code>,
-as that is what the <code>CHARACTER</code> argument of <code>prettify-symbols-alist</code> can be.</div><!--
+--><label for="sn-1" class="margin-toggle">⊕</label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>The citation itself is from the documentation of <code>compose-region</code>,
+as that is what the <code>CHARACTER</code> argument of <code>prettify-symbols-alist</code> can be.<span class="sidenote-close">]]</span></div><!--
 -->
 <blockquote>
 <p></p>
@@ -190,7 +190,7 @@ like <code>'(cr cl 0 10)</code>.
 As an easy example,
 consider <code>\defeq</code> from the above LaTeX snippet,
 which is a better-looking version of the definitional equality symbol <code>:=</code>.<!--
---><label for="sn-2" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="sidenote">For the interested reader:
+--><label for="sn-2" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>For the interested reader:
 
 <div class="highlight-tex" style="padding-left: 1em;"><pre><span></span><span class="k">\newcommand*</span><span class="nb">{</span><span class="k">\defeq</span><span class="nb">}{</span><span class="c">%</span>
   <span class="k">\mathrel</span><span class="nb">{</span><span class="k">\vcenter</span><span class="nb">{</span><span class="c">%</span>
@@ -199,7 +199,7 @@ which is a better-looking version of the definitional equality symbol <code>:=</
   =<span class="nb">}</span>
 </pre></div>
 <p></p>
-I think that this looks better than <code>amsmath</code>’s <code>\coloneq</code>.</div><!--
+I think that this looks better than <code>amsmath</code>’s <code>\coloneq</code>.<span class="sidenote-close">]]</span></div><!--
 -->
 Sadly, the appropriate Unicode symbol <code>≔</code> does not look particularly nice in my font<!--
 --><span class="nowrap">—</span>simply fusing <code>:</code> and <code>=</code> together works quite well, however!
@@ -222,13 +222,13 @@ Here are some more examples of this in action:
 <h2 id="going-too-far-code-folding">Going too far: code folding<a href="#going-too-far-code-folding" class="floatleft sec-link">§</a></h2>
 <p></p>
 <!--
---><label for="sn-3" class="margin-toggle">⊕</label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="marginnote"><strong>Disclaimer</strong>:
+--><label for="sn-3" class="margin-toggle">⊕</label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span><strong>Disclaimer</strong>:
 Pretty much all of the code in this section was written by
 <a href="https://git.tecosaur.net/">tecosaur</a>,
 from whose
 <a href="https://tecosaur.github.io/emacs-config/config.html#editor-visuals">configuration</a><!--
   --><span class="nowrap">—</span>which I encourage you to check <span class="nowrap">out—</span><!--
-  -->I first learned about the fact that one can use AUCTeX’s code folding in this way.</div><!--
+  -->I first learned about the fact that one can use AUCTeX’s code folding in this way.<span class="sidenote-close">]]</span></div><!--
 -->
 <p></p>
 The only thing that <code>prettify-symbols-mode</code> lacks is
@@ -242,7 +242,7 @@ However, AUCTeX’s machinery is set up in such a way
 that one can supply an arbitrary function that transforms the matched text somehow.
 This is extremely convenient for things like mathematical alphabets,
 as then one does not have to hard-code all replacements.<!--
---><label for="sn-4" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="sidenote">This actually happens;
+--><label for="sn-4" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>This actually happens;
 just a small excerpt of the default <code>tex--prettify-symbols-alist</code>:
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="s">&quot;\\mathcal{A}&quot;</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="sc">?𝒜</span><span class="p">)</span>
@@ -271,7 +271,7 @@ just a small excerpt of the default <code>tex--prettify-symbols-alist</code>:
 <span class="p">(</span><span class="s">&quot;\\mathcal{X}&quot;</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="sc">?𝒳</span><span class="p">)</span>
 <span class="p">(</span><span class="s">&quot;\\mathcal{Y}&quot;</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="sc">?𝒴</span><span class="p">)</span>
 <span class="p">(</span><span class="s">&quot;\\mathcal{Z}&quot;</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="sc">?𝒵</span><span class="p">)</span>
-</pre></div></div><!--
+</pre></div><span class="sidenote-close">]]</span></div><!--
 -->
 <p></p>
 The main variables to change here are
@@ -314,7 +314,7 @@ Customize or reset the mode.
 Quite the functionality!
 The simplest example is probably hiding the <code>\emph</code> macro,
 which indicates emphasised text.<!--
---><label for="sn-5" class="margin-toggle">⊕</label><input type="checkbox" id="sn-5" class="margin-toggle" /><div class="marginnote">The <code>TeX-fold-macro-spec-list</code> can be used for any macro outside of math-mode.
+--><label for="sn-5" class="margin-toggle">⊕</label><input type="checkbox" id="sn-5" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>The <code>TeX-fold-macro-spec-list</code> can be used for any macro outside of math-mode.
 One application is to define
 prettier versions of <code>\[sub]section</code> commands,
 or even <code>\item</code>:
@@ -326,7 +326,7 @@ or even <code>\item</code>:
 <span class="w">   </span><span class="p">(</span><span class="s">&quot;§ {1}&quot;</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;section&quot;</span><span class="w"> </span><span class="s">&quot;section*&quot;</span><span class="p">))</span>
 <span class="w">   </span><span class="p">(</span><span class="s">&quot;§§ {1}&quot;</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;subsection&quot;</span><span class="w"> </span><span class="s">&quot;subsection*&quot;</span><span class="p">))</span>
 <span class="w">   </span><span class="p">(</span><span class="s">&quot;¶ {1}&quot;</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;paragraph&quot;</span><span class="w"> </span><span class="s">&quot;paragraph*&quot;</span><span class="p">))))</span>
-</pre></div></div><!--
+</pre></div><span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nv">setopt</span><span class="w"> </span><span class="nv">TeX-fold-macro-spec-list</span><span class="w"> </span><span class="o">'</span><span class="p">((</span><span class="s">&quot;{1}&quot;</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;emph&quot;</span><span class="p">))))</span>
@@ -346,11 +346,11 @@ we can define replacements for calligraphic letters
 (or any other alphabet, like Fraktur or blackboard bold)
 in a much more straightforward fashion.
 First, we create a function to shift each codepoint in a string by a certain offset.<!--
---><label for="sn-6" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-6" class="margin-toggle" /><div class="sidenote">The
+--><label for="sn-6" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-6" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>The
 <a href="https://gitlab.com/slotThe/dotfiles/-/blob/7b2885a8343327717c91818d1970576238184307/emacs/.config/emacs/lisp/hopf-latex-pretty-symbols.el#L77-L117">real function</a>
 is a tad more complicated,
 as some codepoints are not where you expect them to be,
-so some sort of lookup table has to be consulted as well.</div><!--
+so some sort of lookup table has to be consulted as well.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">slot/shift-string</span><span class="w"> </span><span class="p">(</span><span class="nv">offset</span><span class="w"> </span><span class="nv">word</span><span class="p">)</span>
@@ -365,14 +365,14 @@ so some sort of lookup table has to be consulted as well.</div><!--
 <p></p>
 Now, all that’s left to do is to define some folds for mathematical alphabets,
 and give them the right starting points:<!--
---><label for="sn-7" class="margin-toggle">⊕</label><input type="checkbox" id="sn-7" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-7" class="margin-toggle">⊕</label><input type="checkbox" id="sn-7" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 <p></p>
 󠀠
 <p></p>
 Ideally, one would make use of the new <code>setopt</code> macro here,
 but the fact that <code>TeX-fold-math-spec-list</code> accepts functions in this way was only documented in
 <a href="https://git.savannah.gnu.org/cgit/auctex.git/commit/?id=3c03ee089a2b74d0d5a0285f983a9eba82dc04a5">3c03ee08</a>,
-which has not found its way to <span class="small-caps">gnu</span> <span class="small-caps">elpa</span> yet.</div><!--
+which has not found its way to <span class="small-caps">gnu</span> <span class="small-caps">elpa</span> yet.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">cl-flet</span><span class="w"> </span><span class="p">((</span><span class="nv">start-at</span><span class="w"> </span><span class="p">(</span><span class="nv">pt</span><span class="p">)</span>
@@ -388,12 +388,12 @@ which has not found its way to <span class="small-caps">gnu</span> <span class="
 Note that this again has the advantage of
 making user-defined macros much easier to integrate into the whole system.
 Above we have met the <code>\cat</code> macro<!--
---><label for="sn-8" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-8" class="margin-toggle" /><div class="sidenote">Defined as
+--><label for="sn-8" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-8" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Defined as
 
 <div class="highlight-tex" style="padding-left: 1em;"><pre><span></span><span class="k">\newcommand*</span><span class="nb">{</span><span class="k">\cat</span><span class="nb">}</span>[1]<span class="nb">{</span><span class="c">%</span>
   <span class="k">\ensuremath</span><span class="nb">{</span><span class="k">\mathcal</span><span class="nb">{</span>#1<span class="nb">}}</span><span class="c">%</span>
 <span class="nb">}</span>
-</pre></div></div><!--
+</pre></div><span class="sidenote-close">]]</span></div><!--
 -->,
 which should be displayed in much the same way as <code>\mathcal</code> is.
 With code folding,

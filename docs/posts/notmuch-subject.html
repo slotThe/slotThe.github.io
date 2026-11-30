@@ -69,7 +69,7 @@ As always, Emacs delivers.
 The code for <code>notmuch-mua-attachment-check</code> is relatively straightforward,
 and worth a look if we want to imitate this kind of behaviour for other headers.
 A simplified<!--
---><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote">Looking for an attachment is complicated insofar as there are some ways the regular expression might match,
+--><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Looking for an attachment is complicated insofar as there are some ways the regular expression might match,
 which however <em>don’t</em> indicate that anything needs to be done.
 The real code looks at this by observing text properties of the matches.
 However, this is not important for what follows, so I simply omitted it.
@@ -102,7 +102,7 @@ If you’re interested:
 <span class="w">     </span><span class="nv">finally</span><span class="w"> </span><span class="nb">return</span><span class="w"> </span><span class="no">nil</span><span class="p">)))</span>
 </pre></div>
 <p></p>
-Alternatively, check the source code of <code>notmuch-mua-attachment-check</code> directly.</div><!--
+Alternatively, check the source code of <code>notmuch-mua-attachment-check</code> directly.<span class="sidenote-close">]]</span></div><!--
 --> version goes as follows:
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">notmuch-mua-attachment-check</span><span class="w"> </span><span class="p">()</span>

@@ -84,7 +84,7 @@
         <article>
     <div class="header">
       15th Jul 2026
-        <span class="ws">  ·   <span title="8716 words">35 min read</span>   ·  </span>
+        <span class="ws">  ·   <span title="8726 words">35 min read</span>   ·  </span>
         <span class="ws"><a title="All pages tagged '#c'." href="../tags/c.html" rel="tag">#c</a></span>
       </div>
     <h1 class="post-title">Sieving Primes</h1>
@@ -142,7 +142,7 @@ deceptively simple problem that however has a few nifty approaches to
 make things really go brrrr. In order to do <span class="nowrap">that—</span>and as an additional
 challenge, I guess, given my weak grasp of the <span class="nowrap">language—</span>let’s write some
 good old C.<!--
---><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote">Well, at least for some definition of it.</div><!--
+--><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Well, at least for some definition of it.<span class="sidenote-close">]]</span></div><!--
 -->
 <p></p>
 Note that there are a <em>lot</em> of these kinds of prime optimisation posts
@@ -197,8 +197,8 @@ The actual benchmarking is done by a <a href="https://codeberg.org/slotThe/prime
 script</a>
 that executes the command as a subprocess three times, and takes the
 best result:<!--
---><label for="sn-1" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="sidenote">The <code>wait</code> function is essentially <code>proc.wait(timeout=...)</code>, only
-it doesn’t poll quite as slowly as that one.</div><!--
+--><label for="sn-1" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>The <code>wait</code> function is essentially <code>proc.wait(timeout=...)</code>, only
+it doesn’t poll quite as slowly as that one.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-python" style="padding-left: 1em;"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">best_time</span><span class="p">(</span><span class="n">argv</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -213,7 +213,7 @@ it doesn’t poll quite as slowly as that one.</div><!--
 <p></p>
 Because this will be important for L1 stuff later on, note that I have
 48KiB of L1d cache, at least on some cores.<!--
---><label for="sn-2" class="margin-toggle">⊕</label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="marginnote">Sadly, my <span class="small-caps">cpu</span> doesn’t support <span class="small-caps">avx</span>-512, so I won’t get to play around with <span class="small-caps">simd</span> stuff much :(</div><!--
+--><label for="sn-2" class="margin-toggle">⊕</label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>Sadly, my <span class="small-caps">cpu</span> doesn’t support <span class="small-caps">avx</span>-512, so I won’t get to play around with <span class="small-caps">simd</span> stuff much :(<span class="sidenote-close">]]</span></div><!--
 -->
 <h2 id="notation">Notation<a href="#notation" class="floatleft sec-link">§</a></h2>
 <p></p>
@@ -234,8 +234,8 @@ through everything in one go, feel free to peruse
 Types are descriptive one-letter names; I don’t have the patience to
 read through a sea of <code>unsigned long long</code>s, when a simple <code>U</code> will do
 the trick just as well.<!--
---><label for="sn-3" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="sidenote">A good compromise is probably the <code>u64</code> et al that you’d see in Rust.
-For this project, however, that name seems much too long, so I’ll go with the shortened version.</div><!--
+--><label for="sn-3" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>A good compromise is probably the <code>u64</code> et al that you’d see in Rust.
+For this project, however, that name seems much too long, so I’ll go with the shortened version.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-c" style="padding-left: 1em;"><pre><span></span><span class="cp">#define TY       __typeof__</span>
@@ -246,9 +246,9 @@ For this project, however, that name seems much too long, so I’ll go with the 
 <p></p>
 We’ll need <code>min</code> and <code>max</code> at some point, so this is as good a time to
 introduce them as any.<!--
---><label for="sn-4" class="margin-toggle">⊕</label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="marginnote">If you’re throwing up into your mouth a little bit right now,
+--><label for="sn-4" class="margin-toggle">⊕</label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>If you’re throwing up into your mouth a little bit right now,
 perhaps perusing <a href="#appendix-on-the-coding-style">the appendix</a>
-helps. Or maybe not, I don’t know.</div><!--
+helps. Or maybe not, I don’t know.<span class="sidenote-close">]]</span></div><!--
 --> Now, I realise this code might look like a
 fever dream if you’re not used to it, but bear with me <span class="nowrap">here—</span>I promise
 that this strips away enough noise so the algorithms will be clearer to
@@ -268,7 +268,7 @@ pointer to be filled in, and return the array of primes.
 Here, <code>f</code> is the function name, and <code>e</code> is the body. For now, let’s say
 we allocate a big bunch of memory, set some kind of counter, execute the
 body, and then just return the array.<!--
---><label for="sn-5" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-5" class="margin-toggle" /><div class="sidenote">Btw, just imagine I had to write
+--><label for="sn-5" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-5" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Btw, just imagine I had to write
 
 <div class="highlight-c" style="padding-left: 1em;"><pre><span></span><span class="cp">#define F(f,e...) unsigned long long* f(unsigned long long x,unsigned long long*y){unsigned long long*a=malloc(...); unsigned long long _a=0; *y=0; e; *y=_a; return a;}</span>
 </pre></div>
@@ -286,7 +286,7 @@ here; or, <em>shudder</em>
 </pre></div>
 <p></p>
 This gets slightly better with <code>uint64_t</code>, but honestly not really.
-Maybe it’s because I’m damaged from doing maths for too long, but I certainly know which macro I’d rather read.</div><!--
+Maybe it’s because I’m damaged from doing maths for too long, but I certainly know which macro I’d rather read.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-c" style="padding-left: 1em;"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;c.h&quot;</span><span class="c1">    // calloc</span>
@@ -328,10 +328,10 @@ upsets the branch predictor, which is no good when trying to optimise
 something. This is no big deal, though, as we can simply always write
 the number into the slot <code>a[_a]</code> and only increase <code>_a</code> if the number
 was prime.<!--
---><label for="sn-6" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-6" class="margin-toggle" /><div class="sidenote">Incidentally, this is one of the tricks that seem very natural
+--><label for="sn-6" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-6" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Incidentally, this is one of the tricks that seem very natural
 when looking at this from the point of view of an array
 programmer. Funny how those learnings from 1966 are still
-relevant.</div><!--
+relevant.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-c" style="padding-left: 1em;"><pre><span></span><span class="cp">#define A(x,y) a[_a]=(x);_a+=(y);</span><span class="c1">//array access in F, advance by y</span>
@@ -340,8 +340,8 @@ relevant.</div><!--
 <p></p>
 We can use this macro like <code>A(x,is_prime(x))</code>. The branch predictor is
 very happy about this indeed.<!--
---><label for="sn-7" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-7" class="margin-toggle" /><div class="sidenote"><code>perf</code> yielded a reduction in the branch miss rate from around 6% to 0.7%.
-Very, very worth it.</div><!--
+--><label for="sn-7" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-7" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span><code>perf</code> yielded a reduction in the branch miss rate from around 6% to 0.7%.
+Very, very worth it.<span class="sidenote-close">]]</span></div><!--
 -->
 <p></p>
 Let’s write some prime functions, then.
@@ -395,8 +395,8 @@ one can write
 <p></p>
 The <code>if</code> and <code>break</code> macros are perhaps a bit more unhinged, but you’ll
 get used to them.<!--
---><label for="sn-8" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-8" class="margin-toggle" /><div class="sidenote">Note in particular that I’ve written <code>$(x,e;break);</code> instead of <code>$(x,e;break)</code><span class="nowrap">—</span>the semicolon is important, as it nullifies the dangling else.
-The project started out using just <code>if(x){y;}</code>, but actually the dangling else is quite convenient sometimes.</div><!--
+--><label for="sn-8" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-8" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Note in particular that I’ve written <code>$(x,e;break);</code> instead of <code>$(x,e;break)</code><span class="nowrap">—</span>the semicolon is important, as it nullifies the dangling else.
+The project started out using just <code>if(x){y;}</code>, but actually the dangling else is quite convenient sometimes.<span class="sidenote-close">]]</span></div><!--
 --> Using these, the above <code>is_prime</code> function becomes
 
 <div class="highlight-c" style="padding-left: 1em;"><pre><span></span><span class="n">U</span><span class="w"> </span><span class="nf">is_prime</span><span class="p">(</span><span class="n">U</span><span class="w"> </span><span class="n">i</span><span class="p">){</span><span class="n">C</span><span class="w"> </span><span class="n">p</span><span class="o">=</span><span class="n">i</span><span class="o">&gt;</span><span class="mi">1</span><span class="p">;</span><span class="n">J</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="n">j</span><span class="o">&lt;</span><span class="n">i</span><span class="p">,</span><span class="o">++</span><span class="n">j</span><span class="p">,</span><span class="n">B</span><span class="p">(</span><span class="n">i</span><span class="o">%</span><span class="n">j</span><span class="o">==</span><span class="mi">0</span><span class="p">,</span><span class="n">p</span><span class="o">=</span><span class="mi">0</span><span class="p">));</span><span class="n">R</span><span class="w"> </span><span class="n">p</span><span class="p">;}</span>
@@ -449,7 +449,7 @@ side-by-side:
 The plot comparing <code>triv</code> and <code>simp</code> looks kinda funny, actually:
 <p></p>
 <!--
---><label for="sn-9" class="margin-toggle">⊕</label><input type="checkbox" id="sn-9" class="margin-toggle" /><div class="marginnote">All times (now and in future) in ms
+--><label for="sn-9" class="margin-toggle">⊕</label><input type="checkbox" id="sn-9" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>All times (now and in future) in ms
 
 <div class="highlight-text" style="padding-left: 1em;"><pre><span></span>N         triv     simp
 -----  -------  -------
@@ -463,7 +463,7 @@ The plot comparing <code>triv</code> and <code>simp</code> looks kinda funny, ac
 2.2M       &gt;1s   280.83
 4.6M       &gt;1s   817.69
 10.0M      &gt;1s      &gt;1s
-</pre></div></div><!--
+</pre></div><span class="sidenote-close">]]</span></div><!--
 -->
 <picture>
 <source srcset="../images/primes/ts.webp" media="(prefers-color-scheme: light)">
@@ -484,7 +484,7 @@ apparently came up with the first version of the algorithm. In fact, the
 <span class="small-caps">gif</span> on the Wikipedia page is quite good at explaining the basic idea:
 <p></p>
 <!--
---><label for="sn-10" class="margin-toggle">⊕</label><input type="checkbox" id="sn-10" class="margin-toggle" /><div class="marginnote"><a href="https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes#/media/File:Animation_Sieve_of_Eratosth.gif">Creative Commons <span class="small-caps">by-sa</span> 3.0</a></div><!--
+--><label for="sn-10" class="margin-toggle">⊕</label><input type="checkbox" id="sn-10" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span><a href="https://en.wikipedia.org/wiki/Sieve_of_Eratosthenes#/media/File:Animation_Sieve_of_Eratosth.gif">Creative Commons <span class="small-caps">by-sa</span> 3.0</a><span class="sidenote-close">]]</span></div><!--
 -->
 <img src="../images/primes/eras.gif" alt="Algorithm steps for small primes below 121, starting from a prime's square." style="display:block">
 <p></p>
@@ -507,8 +507,8 @@ details and awful hacking.
 <h3 id="a-simple-sieve">A simple sieve<a href="#a-simple-sieve" class="floatleft sec-link">§</a></h3>
 <p></p>
 Let’s just implement the above algorithm essentially verbatim:<!--
---><label for="sn-11" class="margin-toggle">⊕</label><input type="checkbox" id="sn-11" class="margin-toggle" /><div class="marginnote">I’ve cut it in half for the website, but it’s really meant to be read as if it was on a single line.
-This will also be the case for the other functions shown here, perhaps you’ll also need to scroll a bit at some point. Sorry.</div><!--
+--><label for="sn-11" class="margin-toggle">⊕</label><input type="checkbox" id="sn-11" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>I’ve cut it in half for the website, but it’s really meant to be read as if it was on a single line.
+This will also be the case for the other functions shown here, perhaps you’ll also need to scroll a bit at some point. Sorry.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-c" style="padding-left: 1em;"><pre><span></span><span class="n">F</span><span class="p">(</span><span class="n">era0</span><span class="p">,</span><span class="n">C</span><span class="o">*</span><span class="n">E</span><span class="o">=</span><span class="n">M</span><span class="p">(</span><span class="n">x</span><span class="p">);</span><span class="n">I</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="n">i</span><span class="o">*</span><span class="n">i</span><span class="o">&lt;=</span><span class="n">x</span><span class="p">,</span><span class="o">++</span><span class="n">i</span><span class="p">,</span><span class="n">$</span><span class="p">(</span><span class="o">!</span><span class="n">E</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="n">J</span><span class="p">(</span><span class="n">i</span><span class="o">*</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="o">&lt;</span><span class="n">x</span><span class="p">,</span><span class="n">j</span><span class="o">+=</span><span class="n">i</span><span class="p">,</span><span class="n">E</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">=</span><span class="mi">1</span><span class="p">)))</span>
@@ -523,11 +523,11 @@ That’s in fact all of it; let’s read it character by character.
 From now on, we’ll call the array of numbers to check <code>E</code>, so whenever
 you see that letter, the code will manipulate or otherwise involve that.
 In particular, as a convention, all<!--
---><label for="sn-12" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-12" class="margin-toggle" /><div class="sidenote">I will go on to immediately break this convention with the
+--><label for="sn-12" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-12" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>I will go on to immediately break this convention with the
 precomputed tables for the wheel sieve, but what can you do. This
 is the beauty (or curse?) of notation, as opposed to <span class="nowrap">syntax—</span>rules
 can be broken if need be. In this case, it’s mostly for æsthetic
-reasons, though; sorry.</div><!--
+reasons, though; sorry.<span class="sidenote-close">]]</span></div><!--
 --> arrays in this project will have
 upper-case names, so that one can easily distinguish them at a glance.
 <p></p>
@@ -564,7 +564,7 @@ Compared to <code>simp</code>, <code>era0</code> is only a few characters longer
 The benchmark results are quite decisive, however.
 <p></p>
 <!--
---><label for="sn-13" class="margin-toggle">⊕</label><input type="checkbox" id="sn-13" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-13" class="margin-toggle">⊕</label><input type="checkbox" id="sn-13" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 
 <div class="highlight-text" style="padding-left: 1em;"><pre><span></span>N          simp     era0
 ------  -------  -------
@@ -578,7 +578,7 @@ The benchmark results are quite decisive, however.
 46.7M       &gt;1s   248.55
 80.8M       &gt;1s   481.66
 140.0M      &gt;1s   897.84
-</pre></div></div><!--
+</pre></div><span class="sidenote-close">]]</span></div><!--
 -->
 <picture>
 <source srcset="../images/primes/s0.webp" media="(prefers-color-scheme: light)">
@@ -609,8 +609,8 @@ Setting a bit works analogously, only now we actually have to change <code>E</co
 <p></p>
 All in all, we can create bit-checking and bit-setting macros, as well
 as some shorthand for the <code>E</code> array.<!--
---><label for="sn-14" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-14" class="margin-toggle" /><div class="sidenote">Since <code>E()</code> is a function-like macro, the preprocessor only tries to expand it if <code>E</code> is followed by an opening parenthesis.
-This way <code>E</code> and <code>E(x)</code> can unambiguously be parsed as the array/the accessor.</div><!--
+--><label for="sn-14" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-14" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Since <code>E()</code> is a function-like macro, the preprocessor only tries to expand it if <code>E</code> is followed by an opening parenthesis.
+This way <code>E</code> and <code>E(x)</code> can unambiguously be parsed as the array/the accessor.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-c" style="padding-left: 1em;"><pre><span></span><span class="cp">#define E(i)  _(TY(i)$i=(i);E[$i/64]&amp; (1ull&lt;&lt;($i%64)))</span><span class="c1">//bit</span>
@@ -626,7 +626,7 @@ to allocate 8 times less memory:
 </pre></div>
 <p></p>
 A direct comparison:<!--
---><label for="sn-15" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-15" class="margin-toggle" /><div class="sidenote">Imagine this side-by-side comparison using ordinary C syntax, btw. Notation really does pay off sometimes.</div><!--
+--><label for="sn-15" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-15" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Imagine this side-by-side comparison using ordinary C syntax, btw. Notation really does pay off sometimes.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-c" style="padding-left: 1em;"><pre><span></span><span class="n">F</span><span class="p">(</span><span class="n">era0</span><span class="p">,</span><span class="n">C</span><span class="o">*</span><span class="n">E</span><span class="o">=</span><span class="n">M</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w">  </span><span class="p">;</span><span class="n">I</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="n">i</span><span class="o">*</span><span class="n">i</span><span class="o">&lt;=</span><span class="n">x</span><span class="p">,</span><span class="o">++</span><span class="n">i</span><span class="p">,</span><span class="n">$</span><span class="p">(</span><span class="o">!</span><span class="n">E</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="n">J</span><span class="p">(</span><span class="n">i</span><span class="o">*</span><span class="n">i</span><span class="p">,</span><span class="n">j</span><span class="o">&lt;</span><span class="n">x</span><span class="p">,</span><span class="n">j</span><span class="o">+=</span><span class="n">i</span><span class="p">,</span><span class="n">E</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">=</span><span class="mi">1</span><span class="p">)))</span><span class="n">I</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="n">i</span><span class="o">&lt;</span><span class="n">x</span><span class="p">,</span><span class="o">++</span><span class="n">i</span><span class="p">,</span><span class="n">A</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="o">!</span><span class="n">E</span><span class="p">[</span><span class="n">i</span><span class="p">])))</span>
@@ -639,7 +639,7 @@ mean that a lot more of this stuff fits into the smaller, though faster,
 regions of memory, which does pay off:
 <p></p>
 <!--
---><label for="sn-16" class="margin-toggle">⊕</label><input type="checkbox" id="sn-16" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-16" class="margin-toggle">⊕</label><input type="checkbox" id="sn-16" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 
 <div class="highlight-text" style="padding-left: 1em;"><pre><span></span>N          era0     era1
 ------  -------  -------
@@ -653,7 +653,7 @@ regions of memory, which does pay off:
 203.9M      &gt;1s   740.43
 225.8M      &gt;1s   868.40
 250.0M      &gt;1s      &gt;1s
-</pre></div></div><!--
+</pre></div><span class="sidenote-close">]]</span></div><!--
 -->
 <picture>
 <source srcset="../images/primes/01.webp" media="(prefers-color-scheme: light)">
@@ -686,7 +686,7 @@ index in <code>E</code>. The inner loop again starts at <code>i*i</code>, but in
 steps of <code>2*i</code>: this is because we need to skip <code>i+i*i</code>, <code>3*i+i*i</code>, and
 so on, as these are all even numbers (being the sum of two odd numbers),
 which we can’t even represent as an index in <code>E</code>.<!--
---><label for="sn-17" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-17" class="margin-toggle" /><div class="sidenote">Yes, this whole project was an incredibly great source of off-by-one errors.</div><!--
+--><label for="sn-17" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-17" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Yes, this whole project was an incredibly great source of off-by-one errors.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-c" style="padding-left: 1em;"><pre><span></span><span class="w"> </span><span class="n">I</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="n">i</span><span class="o">&lt;</span><span class="n">x</span><span class="p">,</span><span class="n">i</span><span class="o">+=</span><span class="mi">2</span><span class="p">,</span><span class="n">A</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="o">!</span><span class="n">E</span><span class="p">(</span><span class="n">i</span><span class="o">/</span><span class="mi">2</span><span class="p">)))</span>
@@ -699,7 +699,7 @@ over the odd numbers, with the same justification as before.
 The wins are quite immediate:
 <p></p>
 <!--
---><label for="sn-18" class="margin-toggle">⊕</label><input type="checkbox" id="sn-18" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-18" class="margin-toggle">⊕</label><input type="checkbox" id="sn-18" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 
 <div class="highlight-text" style="padding-left: 1em;"><pre><span></span>N          era0     era1     era2
 ------  -------  -------  -------
@@ -713,7 +713,7 @@ The wins are quite immediate:
 349.7M      &gt;1s      &gt;1s   661.78
 418.1M      &gt;1s      &gt;1s   786.27
 500.0M      &gt;1s      &gt;1s      &gt;1s
-</pre></div></div><!--
+</pre></div><span class="sidenote-close">]]</span></div><!--
 -->
 <picture>
 <source srcset="../images/primes/012.webp" media="(prefers-color-scheme: light)">
@@ -756,8 +756,8 @@ and <span class="katex"><span class="katex-html" aria-hidden="true"><span class=
 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">5</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">7</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">11</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">13</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">17</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">19</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">23</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">25</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">29</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">31</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">35</span></span></span></span>. Writing <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">x</span><span class="mord">/</span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span></span></span> for
 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.2311em;vertical-align:-0.4811em;"></span><span class="mopen">⌊</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6954em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">x</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4811em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose">⌋</span></span></span></span>, every valid number is of the form <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7429em;vertical-align:-0.0833em;"></span><span class="mord">6</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> or
 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7429em;vertical-align:-0.0833em;"></span><span class="mord">6</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span>.<!--
---><label for="sn-19" class="margin-toggle">⊕</label><input type="checkbox" id="sn-19" class="margin-toggle" /><div class="marginnote">The other way around, the number at bit <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> is <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">6</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mord">/</span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mord">/2</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span>,
-where <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span> is <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> if <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> is even, and <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span> otherwise.</div><!--
+--><label for="sn-19" class="margin-toggle">⊕</label><input type="checkbox" id="sn-19" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>The other way around, the number at bit <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> is <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">6</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mord">/</span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mord">/2</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span>,
+where <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span> is <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> if <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span></span></span></span> is even, and <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span> otherwise.<span class="sidenote-close">]]</span></div><!--
 --> Given some <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7429em;vertical-align:-0.0833em;"></span><span class="mord">6</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span></span></span></span>, its bit position is <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord">2</span><span class="mord mathnormal">i</span></span></span></span> for <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> and
 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7429em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> for <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span>, which can be conveniently written as <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7429em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span><span class="mord">/</span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mord">/3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">n</span><span class="mord">/</span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mord">/3</span></span></span></span>. The addressing scheme we would have to use in this example is
 thus <code>/3</code> instead of <code>/2</code> as we did for the odds-only sieve.
@@ -772,9 +772,9 @@ left is to record the offset of <span class="katex"><span class="katex-html" ari
 Since everything is cyclic, we just have to record the offsets of the
 first <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span></span></span></span> numbers coprime to <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span></span></span></span>, and pick out which one of those fits
 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> using a lookup table.<!--
---><label for="sn-20" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-20" class="margin-toggle" /><div class="sidenote">We can even recover <code>era2</code> from this: for <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> there is
+--><label for="sn-20" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-20" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>We can even recover <code>era2</code> from this: for <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span> there is
 exactly one coprime residue, so <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> and the offset table is
-all zeros. The index of <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> degenerates to <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">n</span><span class="mord">/</span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mord">/2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">n</span><span class="mord">/</span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mord">/2</span></span></span></span>.</div><!--
+all zeros. The index of <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> degenerates to <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">n</span><span class="mord">/</span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mord">/2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">n</span><span class="mord">/</span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mord">/2</span></span></span></span>.<span class="sidenote-close">]]</span></div><!--
 -->
 <hr />
 <p></p>
@@ -799,12 +799,12 @@ Getting the index of <code>i</code> would then work via
 </pre></div>
 <p></p>
 However, since the numbers are so small, here’s a shortcut I found<!--
---><label for="sn-21" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-21" class="margin-toggle" /><div class="sidenote">There’s no theory here, I think, just playing around with numbers a bit.
+--><label for="sn-21" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-21" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>There’s no theory here, I think, just playing around with numbers a bit.
 It mostly comes down to the fact that <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span><span class="mord">/</span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mord">/15</span></span></span></span> is the same as <code>o[j]</code> for all residue classes,
 and so for every number <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7429em;vertical-align:-0.0833em;"></span><span class="mord">30</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span></span></span></span>, we have that
 <span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9167em;vertical-align:-0.2222em;"></span><span class="mord text"><span class="mord texttt">8*i+o[j]</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7429em;vertical-align:-0.0833em;"></span><span class="mord">8</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span><span class="mord">/</span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mord">/15.</span></span></span></span></span>
 But I’m not a number theorist, maybe there’s a “deeper” reason this works.
-It certainly fails for a 210-based wheel, so that’s just another reason to choose 30.</div><!--
+It certainly fails for a 210-based wheel, so that’s just another reason to choose 30.<span class="sidenote-close">]]</span></div><!--
 -->
 that seems to work:
 
@@ -857,7 +857,7 @@ For the outer loop, we’re again walking every bit in order.
 Again, we get a noticeable speedup:
 <p></p>
 <!--
---><label for="sn-22" class="margin-toggle">⊕</label><input type="checkbox" id="sn-22" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-22" class="margin-toggle">⊕</label><input type="checkbox" id="sn-22" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 
 <div class="highlight-text" style="padding-left: 1em;"><pre><span></span>N          era1     era2     era3
 ------  -------  -------  -------
@@ -871,7 +871,7 @@ Again, we get a noticeable speedup:
 552.3M      &gt;1s      &gt;1s   661.14
 705.0M      &gt;1s      &gt;1s   907.22
 900.0M      &gt;1s      &gt;1s      &gt;1s
-</pre></div></div><!--
+</pre></div><span class="sidenote-close">]]</span></div><!--
 -->
 <picture>
 <source srcset="../images/primes/123.webp" media="(prefers-color-scheme: light)">
@@ -897,12 +897,12 @@ remaining numbers in chunks of an appropriate size.
 <p></p>
 We can create a small helper function <code>eraH</code>, which takes care of the
 small primes:<!--
---><label for="sn-23" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-23" class="margin-toggle" /><div class="sidenote">Alternatively, you could also hard-code some small primes and
+--><label for="sn-23" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-23" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Alternatively, you could also hard-code some small primes and
 then run a sort of generation step beforehand, but since we have
 the non-segmented sieves anyways…
 <p></p>
 Btw, I’m using <code>era2</code> instead of <code>era3</code> here since it’s prettier.
-Since <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.0849em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9551em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">9</span></span></span></span></span></span></span></span></span></span><span style="top:-2.9151em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429c69,-144,104.5,-217.7,106.5,-221l0 -0c5.3,-9.3,12,-14,20,-14H400000v40H845.2724s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47zM834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.0849em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">31623</span></span></span></span> is very small, it really doesn’t matter.</div><!--
+Since <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.0849em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9551em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">9</span></span></span></span></span></span></span></span></span></span><span style="top:-2.9151em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10s173,378,173,378c0.7,0,35.3,-71,104,-213c68.7,-142,137.5,-285,206.5,-429c69,-144,104.5,-217.7,106.5,-221l0 -0c5.3,-9.3,12,-14,20,-14H400000v40H845.2724s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47zM834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.0849em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">31623</span></span></span></span> is very small, it really doesn’t matter.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-c" style="padding-left: 1em;"><pre><span></span><span class="c1">// sqrt from c.h</span>
@@ -939,11 +939,11 @@ even more numbers, which is why that particular parameter is built into
 <p></p>
 This is where things get interesting. We allocate exactly as many bytes
 as fit into the L1 cache on my laptop.<!--
---><label for="sn-24" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-24" class="margin-toggle" /><div class="sidenote">Note that this might not be optimal, as the other data structures
+--><label for="sn-24" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-24" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Note that this might not be optimal, as the other data structures
 also need to be accessed sometimes, so one might even want a
 slightly smaller allocation here. Playing around with it however,
 it seems that access to <code>E</code> actually dominates, so I chose the
-exact size of my L1.</div><!--
+exact size of my L1.<span class="sidenote-close">]]</span></div><!--
 --> Since each byte holds 8 bits, and
 we don’t represent even numbers, each iteration through <code>E</code> actually
 touches <code>s=L1*16</code> numbers, so that’s the stride length. We start at 3,
@@ -1003,7 +1003,7 @@ aligned with <code>era4</code> to showcase the differences:
 This does indeed give a pretty nice performance boost:
 <p></p>
 <!--
---><label for="sn-25" class="margin-toggle">⊕</label><input type="checkbox" id="sn-25" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-25" class="margin-toggle">⊕</label><input type="checkbox" id="sn-25" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 
 <div class="highlight-text" style="padding-left: 1em;"><pre><span></span>N           era2     era3     era4     era5
 -------  -------  -------  -------  -------
@@ -1017,7 +1017,7 @@ This does indeed give a pretty nice performance boost:
 599.5M       &gt;1s   763.87   573.08   417.01
 774.3M       &gt;1s      &gt;1s   754.38   568.20
 1000.0M      &gt;1s      &gt;1s      &gt;1s   733.29
-</pre></div></div><!--
+</pre></div><span class="sidenote-close">]]</span></div><!--
 -->
 <picture>
 <source srcset="../images/primes/2345.webp" media="(prefers-color-scheme: light)">
@@ -1026,7 +1026,7 @@ This does indeed give a pretty nice performance boost:
 </picture>
 <p></p>
 I guess array access really is <em>much</em> faster than manual bit-twiddling.<!--
---><label for="sn-26" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-26" class="margin-toggle" /><div class="sidenote"><code>perf</code> reports around 15 billion instructions for <code>era4</code>, but only 10 billion for <code>era5</code>!</div><!--
+--><label for="sn-26" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-26" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span><code>perf</code> reports around 15 billion instructions for <code>era4</code>, but only 10 billion for <code>era5</code>!<span class="sidenote-close">]]</span></div><!--
 -->
 Optimisation is weird.
 <hr />
@@ -1042,7 +1042,7 @@ Applying the idea of segmentation to a wheeled sieve is not <em>that</em> much
 more complicated conceptually, but a bit fiddly in the actual
 implementation. Since a wheel very much skews towards bit-packing, let’s
 also use <code>era4</code> as a base, instead of <code>era5</code>.<!--
---><label for="sn-27" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-27" class="margin-toggle" /><div class="sidenote">From some cursory tests, a byte-based wheel is around 15% slower than a bit-based one. Optimisation is weird.</div><!--
+--><label for="sn-27" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-27" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>From some cursory tests, a byte-based wheel is around 15% slower than a bit-based one. Optimisation is weird.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-c" style="padding-left: 1em;"><pre><span></span><span class="n">F</span><span class="p">(</span><span class="n">era6</span><span class="p">,</span><span class="n">P5</span><span class="p">;</span><span class="n">U</span><span class="w"> </span><span class="n">_P</span><span class="p">,</span><span class="o">*</span><span class="n">P</span><span class="o">=</span><span class="n">eraH</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="o">&amp;</span><span class="n">_P</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span><span class="n">s</span><span class="o">=</span><span class="n">L1</span><span class="o">*</span><span class="mi">30</span><span class="p">,</span><span class="o">*</span><span class="n">E</span><span class="o">=</span><span class="n">M</span><span class="p">(</span><span class="n">L1</span><span class="p">);</span><span class="k">for</span><span class="p">(</span><span class="n">U</span><span class="w"> </span><span class="n">l</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="n">l</span><span class="o">&lt;</span><span class="n">x</span><span class="p">;</span><span class="n">l</span><span class="o">+=</span><span class="n">s</span><span class="p">){</span>
@@ -1086,7 +1086,7 @@ increasing in steps that are reasonable for the wheel.
 </pre></div>
 <p></p>
 <!--
---><label for="sn-28" class="margin-toggle">⊕</label><input type="checkbox" id="sn-28" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-28" class="margin-toggle">⊕</label><input type="checkbox" id="sn-28" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 
 <div class="highlight-text" style="padding-left: 1em;"><pre><span></span>N           era3     era4     era5     era6
 -------  -------  -------  -------  -------
@@ -1100,7 +1100,7 @@ increasing in steps that are reasonable for the wheel.
 599.5M    741.32   563.87   411.95   361.88
 774.3M       &gt;1s   747.24   539.81   480.69
 1000.0M      &gt;1s      &gt;1s   712.80   710.96
-</pre></div></div><!--
+</pre></div><span class="sidenote-close">]]</span></div><!--
 -->
 <picture>
 <source srcset="../images/primes/3456.webp" media="(prefers-color-scheme: light)">
@@ -1138,8 +1138,8 @@ start with the actual function, though:
 <p></p>
 The start is the same as before. The number <code>_S=1155</code> is the product of
 the small primes that we aren’t ignoring outright (like 2).<!--
---><label for="sn-29" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-29" class="margin-toggle" /><div class="sidenote">I could have included 13 here as well, but some preliminary benchmarks tell me that that’s not really any faster.
-Really, the most important ones are 3, 5, and 7, the rest is window-dressing.</div><!--
+--><label for="sn-29" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-29" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>I could have included 13 here as well, but some preliminary benchmarks tell me that that’s not really any faster.
+Really, the most important ones are 3, 5, and 7, the rest is window-dressing.<span class="sidenote-close">]]</span></div><!--
 --> This
 will serve as the period of the prime stencil <code>S</code> we’ll use. Notice
 that, a priori, <code>_S</code> is actually a period in <em>bits</em>. We can however
@@ -1181,7 +1181,7 @@ This looks exactly the same as before, so I won’t dwell on it too much.
 </pre></div>
 <p></p>
 I added something else while I was at it,<!--
---><label for="sn-30" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-30" class="margin-toggle" /><div class="sidenote">Shamelessly cribbed from ngn’s excellent <a href="https://codeberg.org/ngn/k/src/branch/master/4.c">4.c</a>.</div><!--
+--><label for="sn-30" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-30" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Shamelessly cribbed from ngn’s excellent <a href="https://codeberg.org/ngn/k/src/branch/master/4.c">4.c</a>.<span class="sidenote-close">]]</span></div><!--
 --> which will be good training
 for the denser wheels below. Instead of going through all of the numbers
 and checking which one is a prime via <code>I(l,i&lt;h,i+=2,A(i,!E[(i-l)/2]))</code>,
@@ -1223,7 +1223,7 @@ the segment start <code>l</code>. Then just force-add it to the array.
 This gives a small boost after a certain point:
 <p></p>
 <!--
---><label for="sn-31" class="margin-toggle">⊕</label><input type="checkbox" id="sn-31" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-31" class="margin-toggle">⊕</label><input type="checkbox" id="sn-31" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 
 <div class="highlight-text" style="padding-left: 1em;"><pre><span></span>N           era4     era5     era6     era7
 -------  -------  -------  -------  -------
@@ -1237,7 +1237,7 @@ This gives a small boost after a certain point:
 599.5M    606.25   427.67   432.14   346.90
 774.3M    764.65   558.69   503.31   396.39
 1000.0M   968.54   733.35   670.41   538.10
-</pre></div></div><!--
+</pre></div><span class="sidenote-close">]]</span></div><!--
 -->
 <picture>
 <source srcset="../images/primes/4567.webp" media="(prefers-color-scheme: light)">
@@ -1257,7 +1257,7 @@ array, and at 1e9 the array is, like, 400MiB in size. Completely
 unnecessary, and actually not a great comparison with <code>primesieve</code>,
 which doesn’t materialise the whole array at all. In fact, it doesn’t
 even tell you the highest prime in that range; it just counts!<!--
---><label for="sn-32" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-32" class="margin-toggle" /><div class="sidenote">Though, as said before, it doesn’t use counting-specific algorithms like <code>primecount</code> does.</div><!--
+--><label for="sn-32" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-32" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Though, as said before, it doesn’t use counting-specific algorithms like <code>primecount</code> does.<span class="sidenote-close">]]</span></div><!--
 --> If
 we bit-pack the primes, counting can be done much more rapidly with a
 popcount instruction, which is quite a bit faster than what we’re doing
@@ -1334,7 +1334,7 @@ This gives a significant <span class="nowrap">boost—</span>not necessarily due
 mostly just because the array-less approach is so much faster.
 <p></p>
 <!--
---><label for="sn-33" class="margin-toggle">⊕</label><input type="checkbox" id="sn-33" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-33" class="margin-toggle">⊕</label><input type="checkbox" id="sn-33" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 
 <div class="highlight-text" style="padding-left: 1em;"><pre><span></span>N           era6     era7     era8
 -------  -------  -------  -------
@@ -1348,7 +1348,7 @@ mostly just because the array-less approach is so much faster.
 599.5M    365.55   303.65   180.97
 774.3M    492.92   418.51   228.37
 1000.0M   686.37   516.16   304.23
-</pre></div></div><!--
+</pre></div><span class="sidenote-close">]]</span></div><!--
 -->
 <picture>
 <source srcset="../images/primes/678.webp" media="(prefers-color-scheme: light)">
@@ -1486,7 +1486,7 @@ It has a certain brutalist aesthetic, for sure, but I kinda like that.
 Some more benchmarks:
 <p></p>
 <!--
---><label for="sn-34" class="margin-toggle">⊕</label><input type="checkbox" id="sn-34" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-34" class="margin-toggle">⊕</label><input type="checkbox" id="sn-34" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 
 <div class="highlight-text" style="padding-left: 1em;"><pre><span></span>N           era6     era7     era8     era9
 -------  -------  -------  -------  -------
@@ -1500,7 +1500,7 @@ Some more benchmarks:
 599.5M    430.99   309.69   191.89    65.28
 774.3M    525.78   411.50   248.11    88.40
 1000.0M   729.23   545.91   336.01   116.19
-</pre></div></div><!--
+</pre></div><span class="sidenote-close">]]</span></div><!--
 -->
 <picture>
 <source srcset="../images/primes/6789.webp" media="(prefers-color-scheme: light)">
@@ -1571,12 +1571,12 @@ The table is entirely too big for a sidenote, so here it is in a drawer.
 </figure>
 <p></p>
 What did we learn?<!--
---><label for="sn-35" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-35" class="margin-toggle" /><div class="sidenote">Besides the fact that I much rather prefer things that can be proven over things that have to be measured, but I knew that beforehand.
-Feels more “real”.</div><!--
+--><label for="sn-35" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-35" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Besides the fact that I much rather prefer things that can be proven over things that have to be measured, but I knew that beforehand.
+Feels more “real”.<span class="sidenote-close">]]</span></div><!--
 --> Mostly that optimisation is weird and messy, I
 guess, but also that some memory is just actually more equal than
 others. Almost<!--
---><label for="sn-36" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-36" class="margin-toggle" /><div class="sidenote">But see <code>era5</code> being faster than <code>era4</code> since, once everything fits into L1, other things become important again.</div><!--
+--><label for="sn-36" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-36" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>But see <code>era5</code> being faster than <code>era4</code> since, once everything fits into L1, other things become important again.<span class="sidenote-close">]]</span></div><!--
 --> every performance improvement came down to that:
 pack the sieve into bits so that more of it fits into the smaller
 caches, make that even better by not representing numbers that are easy
@@ -1588,7 +1588,7 @@ squeeze out of “just look at your hardware, duh” (and I definitely am
 still far from doing that to its full extend).
 <p></p>
 Finally, an actual comparison against <code>primesieve</code>:<!--
---><label for="sn-37" class="margin-toggle">⊕</label><input type="checkbox" id="sn-37" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-37" class="margin-toggle">⊕</label><input type="checkbox" id="sn-37" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 <p></p>
 󠀠
 <p></p>
@@ -1604,7 +1604,7 @@ Finally, an actual comparison against <code>primesieve</code>:<!--
 <p></p>
 󠀠
 <p></p>
-<code>hyperfine</code> speeds primesieve up for unknown reasons.</div><!--
+<code>hyperfine</code> speeds primesieve up for unknown reasons.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-console" style="padding-left: 1em;"><pre><span></span><span class="gp">$ </span>primesieve<span class="w"> </span>-t1<span class="w"> </span>1e9
@@ -1643,8 +1643,8 @@ room, which is why I chose to <del>obfuscate</del> write this project in
 <del>brainfuck</del> the style of C that I wrote it in. Honestly, I just
 thought it’d be fun. Whitney C has a certain charm
 <a href="./j-incunabulum.html" class="local-link">to</a> <a href="./whitney-k.html" class="local-link">me</a>,<!--
---><label for="sn-38" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-38" class="margin-toggle" /><div class="sidenote">I sometimes wonder if this is a subconscious act of defiance against the over-commented slop that a lot of LLMs produce en masse nowadays;
-in the spirit of <a href="https://ashwinsundar.com/posts/legibility-and-programming">staying illegible</a>, although I don’t think this is what the author had in mind.</div><!--
+--><label for="sn-38" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-38" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>I sometimes wonder if this is a subconscious act of defiance against the over-commented slop that a lot of LLMs produce en masse nowadays;
+in the spirit of <a href="https://ashwinsundar.com/posts/legibility-and-programming">staying illegible</a>, although I don’t think this is what the author had in mind.<span class="sidenote-close">]]</span></div><!--
 --> and I figured I
 might try it out for something kind of trivial, which I however don’t
 have a good grasp on, just to see how it works out.

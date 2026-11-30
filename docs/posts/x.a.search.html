@@ -86,7 +86,7 @@ the point? The problem with regular searching is that it’s <em>slow</em>; who
 has the time to open their browser, navigate to the relevant website,
 and only then enter their search? In today’s world, where many things
 now have their own dedicated search engines<!--
---><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote">Just to name a few, I regularly look things up on
+--><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Just to name a few, I regularly look things up on
 <a href="https://zbmath.org/">zb<span class="small-caps">math</span></a>,
 <a href="https://hoogle.haskell.org/">Hoogle</a>,
 <a href="https://clojuredocs.org/">ClojureDocs</a>,
@@ -96,7 +96,7 @@ now have their own dedicated search engines<!--
 <a href="https://arxiv.org/">arXiv</a>,
 <a href="https://noogle.dev/">noogle</a>,
 forges like <a href="https://github.com/">Git­Hub</a>,
-… the list goes on.</div><!--
+… the list goes on.<span class="sidenote-close">]]</span></div><!--
 -->, searching efficiently
 becomes increasingly important. Plus, the lower barrier to entry means
 that looking something <span class="nowrap">up—</span>always a good idea, with all of humanities
@@ -108,11 +108,11 @@ The basic workflow suggested by the module simply consists of picking a
 search engine, and binding it to a key via <code>promptSearch</code><span class="nowrap">—</span>that’s it.
 Additionally, there is also <code>selectSearch</code> to look up the current
 (primary) selection. For example, suppose we had bound<!--
---><label for="sn-1" class="margin-toggle">⊕</label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-1" class="margin-toggle">⊕</label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 <p></p>
 󠀠
 <p></p>
-This uses <a href="https://hackage.haskell.org/package/xmonad-contrib/docs/XMonad-Util-EZConfig.html">XMonad.Util.EZConfig</a> syntax.</div><!--
+This uses <a href="https://hackage.haskell.org/package/xmonad-contrib/docs/XMonad-Util-EZConfig.html">XMonad.Util.EZConfig</a> syntax.<span class="sidenote-close">]]</span></div><!--
 -->
 <div class="highlight-haskell" style="padding-left: 1em;"><pre><span></span><span class="nf">searchKeys</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="p">[(</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">X</span><span class="w"> </span><span class="nb">()</span><span class="p">)]</span>
 <span class="nf">searchKeys</span><span class="w"> </span><span class="ow">=</span><span class="w">              </span><span class="c1">-- def is an optional prompt config</span>
@@ -123,7 +123,7 @@ This uses <a href="https://hackage.haskell.org/package/xmonad-contrib/docs/XMona
 <p></p>
 This would enable us to search through Wikipedia normally by pressing
 <code>M-s</code>, and directly look up the currently selected text with <code>M-u M-s</code>.<!--
---><label for="sn-2" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="sidenote">As an aside, this is an ideal use case for <a href="https://hackage.haskell.org/package/xmonad-contrib/docs/XMonad-Actions-Prefix.html">XMonad.​Actions.​Prefix</a>.
+--><label for="sn-2" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>As an aside, this is an ideal use case for <a href="https://hackage.haskell.org/package/xmonad-contrib/docs/XMonad-Actions-Prefix.html">XMonad.​Actions.​Prefix</a>.
 With that module, one could define an equivalent keybinding along the lines of
 
 <div class="highlight-haskell" style="padding-left: 1em;"><pre><span></span><span class="nf">searchKeys</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="p">[(</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">X</span><span class="w"> </span><span class="nb">()</span><span class="p">)]</span>
@@ -135,7 +135,7 @@ With that module, one could define an equivalent keybinding along the lines of
 </pre></div>
 <p></p>
 This is especially useful when multiple search engines are involved;
-see <a href="#further-tweaks">below</a> or check out <a href="https://gitlab.com/slotThe/dotfiles/-/blob/c31bc324a8cc3df5449d9ca7a50aabfcd87a7ad8/xmonad/.config/xmonad/src/xmonad.hs#L720">my configuration</a> for a complete example.</div><!--
+see <a href="#further-tweaks">below</a> or check out <a href="https://gitlab.com/slotThe/dotfiles/-/blob/c31bc324a8cc3df5449d9ca7a50aabfcd87a7ad8/xmonad/.config/xmonad/src/xmonad.hs#L720">my configuration</a> for a complete example.<span class="sidenote-close">]]</span></div><!--
 --> The whole things looks like this:
 <p>
 <video width="100%" controls>
@@ -172,7 +172,7 @@ afterwards!
 <p></p>
 There also is the <code>searchEngineF</code> function, which instead of just a
 string takes a function to also modify that string.<!--
---><label for="sn-3" class="margin-toggle">⊕</label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="marginnote">For the following code examples, you may need to place extra
+--><label for="sn-3" class="margin-toggle">⊕</label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>For the following code examples, you may need to place extra
 pragmas along the lines of
 
 <div class="highlight-haskell" style="padding-left: 1em;"><pre><span></span><span class="cm">{-# LANGUAGE BlockArguments #-}</span>
@@ -180,7 +180,7 @@ pragmas along the lines of
 <span class="cm">{-# LANGUAGE MultiWayIf     #-}</span>
 </pre></div>
 <p></p>
-at the top of your <span class="small-caps">xm</span>onad configuration file.</div><!--
+at the top of your <span class="small-caps">xm</span>onad configuration file.<span class="sidenote-close">]]</span></div><!--
 --> With this, one
 can build more complicated search engines; for example, the following
 constitutes a very basic URL entry function, which may also work as a
@@ -217,8 +217,8 @@ several different forges:
 It works as <span class="nowrap">expected—</span>so much so that I can enable the prompt’s
 auto-complete feature, which automatically completes a query if there is
 only a single candidate left.<!--
---><label for="sn-4" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="sidenote">In this case here, that single candidate will be from the relevant
-prompt history.</div><!--
+--><label for="sn-4" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>In this case here, that single candidate will be from the relevant
+prompt history.<span class="sidenote-close">]]</span></div><!--
 -->
 <p>
 <video width="100%" controls>
@@ -255,7 +255,7 @@ above, greatly benefit from keeping a history, while in others this is
 more of a hinderance than anything else. The browser situation is
 similar. An except of the totality of <code>searchKeys</code> looks like the
 following.<!--
---><label for="sn-5" class="margin-toggle">⊕</label><input type="checkbox" id="sn-5" class="margin-toggle" /><div class="marginnote">Just for completeness, an in order to improve
+--><label for="sn-5" class="margin-toggle">⊕</label><input type="checkbox" id="sn-5" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>Just for completeness, an in order to improve
 copy-pasteability, the definition of <code>basicSubmapFromList</code> used a
 lot in this piece of code is:
 
@@ -268,7 +268,7 @@ lot in this piece of code is:
 </pre></div>
 <p></p>
 This is just creates a basic (i.e. there is no additional ‘KeyMask’ to consider)
-submap from a list of <code>(key, action)</code> pairs.</div><!--
+submap from a list of <code>(key, action)</code> pairs.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-haskell" style="padding-left: 1em;"><pre><span></span><span class="nf">searchKeys</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">Keybindings</span>

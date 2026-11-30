@@ -57,7 +57,7 @@
         <article>
     <div class="header">
       23rd Mar 2024–1st May 2024
-        <span class="ws">  ·   <span title="1281 words">6 min read</span>   ·  </span>
+        <span class="ws">  ·   <span title="1282 words">6 min read</span>   ·  </span>
         <span class="ws"><a title="All pages tagged '#rust'." href="../tags/rust.html" rel="tag">#rust</a></span>
       </div>
     <h1 class="post-title">Announcing: rq Version 0.1.0</h1>
@@ -78,8 +78,8 @@
 </ul>
   </details>
 I’ve just released version 0.1.0 of <a href="https://github.com/slotThe/rq"><code>rq</code></a>,<!--
---><label for="sn-0" class="margin-toggle">⊕</label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="marginnote">I would <em>never</em> have made a release solely to have an excuse to write about <code>rq</code>;
-what are you talking about‽</div><!--
+--><label for="sn-0" class="margin-toggle">⊕</label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>I would <em>never</em> have made a release solely to have an excuse to write about <code>rq</code>;
+what are you talking about‽<span class="sidenote-close">]]</span></div><!--
 -->
 a small functional language to manipulate <span class="nowrap"><span class="small-caps">json</span>—</span>and my excuse to learn Rust!
 This seems as good a time as any to talk about it,
@@ -89,7 +89,7 @@ so let’s do that.
 <p></p>
 As the name suggests,
 <code>rq</code> is heavily inspired by the venerable <code>jq</code>,<!--
---><label for="sn-1" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="sidenote">Though obviously <span class="nowrap">it—</span>right <span class="nowrap">now—</span>only covers a meagre subset of what <code>jq</code> can do.</div><!--
+--><label for="sn-1" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Though obviously <span class="nowrap">it—</span>right <span class="nowrap">now—</span>only covers a meagre subset of what <code>jq</code> can do.<span class="sidenote-close">]]</span></div><!--
 -->
 and looks quite similar in action:
 <p></p>
@@ -114,7 +114,7 @@ I would advise you to consult that if you’re interested in a more comprehensiv
 The tl;dr is that <code>rq</code><span class="nowrap">—</span>as <span class="nowrap">advertised—</span>is a small functional language with the usual idioms.
 There is a small <span class="small-caps">repl</span> to try out the language,
 which can be accessed by executing <code>rq</code> with a <code>repl</code> argument.<!--
---><label for="sn-2" class="margin-toggle">⊕</label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-2" class="margin-toggle">⊕</label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 <p></p>
 󠀠
 <p></p>
@@ -123,7 +123,7 @@ lambdas can also be written in Rust-esque notation,
 and can take multiple arguments:
 
 <div class="highlight-text" style="padding-left: 1em;"><pre><span></span>|x, y| x y  ≡  λx y → x y  ≡  \x -&gt; \y -&gt; x y
-</pre></div></div><!--
+</pre></div><span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-text" style="padding-left: 1em;"><pre><span></span>$ rq repl
@@ -151,8 +151,8 @@ Name
 The language has some <code>jq</code>-inspired syntactic sugar for working with <span class="small-caps">json</span>,
 like <code>x.1</code> desugaring to <code>get 1 x</code>, and <code>.1</code> meaning <code>λx → get 1 x</code>.
 Additionally, <code>|</code> designates covariant function composition.<!--
---><label for="sn-3" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="sidenote">As in, <code>(f | g)(x)</code> means <code>g(f(x))</code>,
-to mirror how shells use pipes.</div><!--
+--><label for="sn-3" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>As in, <code>(f | g)(x)</code> means <code>g(f(x))</code>,
+to mirror how shells use pipes.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-text" style="padding-left: 1em;"><pre><span></span>λ&gt; (filter (get &quot;age&quot; | (&gt;= 42)) | map (\x -&gt; { x.name: x.age })) \
@@ -174,7 +174,7 @@ where the former is a subtype of the latter.
 The <code>JSON</code> type is to be seen as a black hole of sorts,
 swallowing everything and
 enabling our statically typed language to come across as quite dynamic indeed.<!--
---><label for="sn-4" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="sidenote">After all, a dynamically typed language is just a statically typed one with a single base type.</div><!--
+--><label for="sn-4" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>After all, a dynamically typed language is just a statically typed one with a single base type.<span class="sidenote-close">]]</span></div><!--
 -->
 <p></p>
 In the <span class="small-caps">repl</span>, types can be queried with <code>:t</code>.
@@ -205,7 +205,7 @@ Implementation wise, one needs something that supports both polymorphism and sub
 Sadly, this rules out any Hindley–Milner-inspired type system (at least to my knowledge).
 I settled on Dunfield and Krishnaswami’s bidirectional
 type checking algorithm from their paper<!--
---><label for="sn-5" class="margin-toggle">⊕</label><input type="checkbox" id="sn-5" class="margin-toggle" /><div class="marginnote">The paper is freely available <a href="https://arxiv.org/abs/1306.6032">on the arXiv</a>.</div><!--
+--><label for="sn-5" class="margin-toggle">⊕</label><input type="checkbox" id="sn-5" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>The paper is freely available <a href="https://arxiv.org/abs/1306.6032">on the arXiv</a>.<span class="sidenote-close">]]</span></div><!--
 --> “Complete and easy
 bidirectional type checking for higher-rank polymorphism”
 <span class="citation" data-cites="dunfield13:higher">[<a href="#ref-dunfield13:higher" role="doc-biblioref">DK13</a>]</span>,
@@ -243,10 +243,10 @@ On that data, <code>jq</code> takes 144ms and <code>rq</code> needs around 186ms
 </pre></div>
 <p></p>
 <!--
---><label for="sn-6" class="margin-toggle">⊕</label><input type="checkbox" id="sn-6" class="margin-toggle" /><div class="marginnote">I’m quite <span class="nowrap">surprised—</span>though <span class="nowrap">happy—</span>by the type checker being this fast!
+--><label for="sn-6" class="margin-toggle">⊕</label><input type="checkbox" id="sn-6" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>I’m quite <span class="nowrap">surprised—</span>though <span class="nowrap">happy—</span>by the type checker being this fast!
 Likewise, I’m glad that all of the praise I’ve read about
 <a href="https://en.wikipedia.org/wiki/Normalisation_by_evaluation">normalisation by evaluation</a>
-was justified.</div><!--
+was justified.<span class="sidenote-close">]]</span></div><!--
 -->A cursory analysis reveals that parsing takes about 10ms,
 with the type checker and evaluator needing around 20ms each.
 The bulk of the time, 130ms, is spent invoking <code>cargo metadata</code> and reading its output.
@@ -304,7 +304,7 @@ so perhaps I will explore this on a separate branch.</li>
 Implementing a more complete type system seems advisable;
 in particular list and object types should not be very difficult to add.
 I’m not totally sure how union types<!--
---><label for="sn-7" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-7" class="margin-toggle" /><div class="sidenote">As in, not coproducts but the other ones.</div><!--
+--><label for="sn-7" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-7" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>As in, not coproducts but the other ones.<span class="sidenote-close">]]</span></div><!--
 --> would fit into the current algorithm,
 but this is definitely something I’d like to implement.
 Having a type signature like

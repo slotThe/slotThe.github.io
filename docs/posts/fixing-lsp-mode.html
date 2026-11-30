@@ -83,9 +83,9 @@ In most languages, there is an obvious candidate for this:
 the type signature of the thing at point.
 <span class="nowrap">Sadly—</span>for some <span class="nowrap">languages—</span>the implementation of the feature is… not great.
 Buggy even, one might say.<!--
---><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote">I have reported this as a bug <a href="https://github.com/emacs-lsp/lsp-haskell/issues/151">here</a>,
+--><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>I have reported this as a bug <a href="https://github.com/emacs-lsp/lsp-haskell/issues/151">here</a>,
 but that issue seems to have stalled,
-so here we are.</div><!--
+so here we are.<span class="sidenote-close">]]</span></div><!--
 -->
 Taking this as an excuse to talk about Emacs’s infinite customisability,
 there is of course a way to fix this within the bounds of our configuration.
@@ -100,7 +100,7 @@ following:
 </pre></div>
 <p></p>
 By default, lsp-mode<!--
---><label for="sn-1" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="sidenote">And also eglot, judging from a cursory test.</div><!--
+--><label for="sn-1" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>And also eglot, judging from a cursory test.<span class="sidenote-close">]]</span></div><!--
 --> will display the following type signature
 in the echo-area
 when hovering over the function name:
@@ -143,8 +143,8 @@ there’s the possibility to overload it depending on the major mode.
 The strategy seems pretty clear:
 extract the whole block instead of only the first line.
 This is swiftly done:<!--
---><label for="sn-2" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="sidenote">Even more so because smart people have already written this for me;
-see the docstring.</div><!--
+--><label for="sn-2" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Even more so because smart people have already written this for me;
+see the docstring.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">slot/lsp-get-type-signature</span><span class="w"> </span><span class="p">(</span><span class="nv">lang</span><span class="w"> </span><span class="nv">str</span><span class="p">)</span>
@@ -204,7 +204,7 @@ However, I have some <code>pretify-symbols-mode</code> configuration for Haskell
 which I would very much like to take effect.
 <p></p>
 All in all, we have<!--
---><label for="sn-3" class="margin-toggle">⊕</label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-3" class="margin-toggle">⊕</label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 <p></p>
 󠀠
 <p></p>
@@ -212,7 +212,7 @@ This code assumes that lsp-mode uses
 <a href="https://emacs-lsp.github.io/lsp-mode/page/performance/#use-plists-for-deserialization">plists instead of hash tables for deserialisation</a>.
 If you don’t have the <code>lsp-use-plists</code> variable set<!--
   --><span class="nowrap">—</span>and have recompiled lsp-mode <span class="nowrap">afterwards—</span><!--
-  -->then just replace <code>(plist-get contents :value)</code> with <code>(gethash "value" contents)</code>.</div><!--
+  -->then just replace <code>(plist-get contents :value)</code> with <code>(gethash "value" contents)</code>.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="c1">;; Fixes https://github.com/emacs-lsp/lsp-haskell/issues/151</span>
@@ -263,20 +263,20 @@ Nice.
 <p></p>
 Here’s another problem that we’ve solved <em>en passant</em>:
 lsp-mode has code-lens support<!--
---><label for="sn-4" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="sidenote">Incidentally, this is the only reason that I use lsp-mode over eglot.
+--><label for="sn-4" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Incidentally, this is the only reason that I use lsp-mode over eglot.
 There is a
 <a href="https://github.com/joaotavora/eglot/pull/71">stalled PR</a>
 from five years ago,
 but that never led anywhere.
-<em>Someone</em> should pick this back up, I suppose.</div><!--
+<em>Someone</em> should pick this back up, I suppose.<span class="sidenote-close">]]</span></div><!--
 -->,
 which enables one to add type signatures by clicking on the relevant button:
 <p></p>
 <img class="pure-img" style="padding-left: 1em;" src="../images/fixing-lsp-mode/add-type-signature-mouse.gif" alt="Clicking on the relevant code lens adds a type signature">
 <p></p>
 However, this ostensibly requires me to use the mouse,<!--
---><label for="sn-5" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-5" class="margin-toggle" /><div class="sidenote">Lsp-mode also provides <code>lsp-avy-lens</code>,
-so this is not really an actual problem.</div><!--
+--><label for="sn-5" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-5" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Lsp-mode also provides <code>lsp-avy-lens</code>,
+so this is not really an actual problem.<span class="sidenote-close">]]</span></div><!--
 -->
 <span class="nowrap">and—</span>more <span class="nowrap">importantly—</span>the above <span class="small-caps">gif</span> also shows that local functions do not have such a code lens attached to them.
 I quite like type signatures for local definitions,
@@ -301,7 +301,7 @@ whereas now we want to create a request for the thing at point.
 <p></p>
 Once we have the type signature at point,
 all that’s left is to insert it into the buffer.<!--
---><label for="sn-6" class="margin-toggle">⊕</label><input type="checkbox" id="sn-6" class="margin-toggle" /><div class="marginnote">For when hovering inexplicably breaks again,
+--><label for="sn-6" class="margin-toggle">⊕</label><input type="checkbox" id="sn-6" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>For when hovering inexplicably breaks again,
 this also enables for a quick definition of “show the type signature of the thing at point”:
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">slot/lsp-show-type-signature</span><span class="w"> </span><span class="p">()</span>
@@ -316,7 +316,7 @@ this also enables for a quick definition of “show the type signature of the th
 <span class="w">    </span><span class="nv">major-mode</span><span class="p">)))</span>
 </pre></div>
 <p></p>
-This can, again, be bound to a key for convenient access.</div><!--
+This can, again, be bound to a key for convenient access.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">slot/lsp-haskell-type-signature</span><span class="w"> </span><span class="p">()</span>

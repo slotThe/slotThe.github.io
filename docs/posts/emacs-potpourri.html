@@ -127,9 +127,9 @@ day in places like the “Weekly Tips, Tricks, &​c.” thread on Reddit. In
 the spirit of hosting my content somewhere that I actually control,
 I chose to showcase these again here, hoping that other people may also
 find some of this stuff useful.<!--
---><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote">I am aware of the futility of <span class="nowrap">this—</span>Reddit is almost certainly
+--><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>I am aware of the futility of <span class="nowrap">this—</span>Reddit is almost certainly
 going to be around longer than my personal site will. And yet,
-this feels “more correct” in some way.</div><!--
+this feels “more correct” in some way.<span class="sidenote-close">]]</span></div><!--
 -->
 <!--more-->
 <h2 id="frame-inhibit-implied-resize"><code>frame-inhibit-implied-resize</code><a href="#frame-inhibit-implied-resize" class="floatleft sec-link">§</a></h2>
@@ -254,8 +254,8 @@ based on some condition.
 <p></p>
 The laziness continues with me not wanting to write <code>\blank</code> so
 often.<!--
---><label for="sn-1" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="sidenote">This is a placeholder that’s often used when not wanting to
-explicitly quantify over an argument.</div><!--
+--><label for="sn-1" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>This is a placeholder that’s often used when not wanting to
+explicitly quantify over an argument.<span class="sidenote-close">]]</span></div><!--
 --> I could also create an auto-expanding snippet for this, but
 wouldn’t it be <em>much better</em> to insert it on a double tap of the space
 bar instead? I think so!
@@ -299,8 +299,8 @@ I recently switched from WeeChat to <a href="https://www.gnu.org/software/emacs/
 really great so far, but some things felt a bit lackluster out of the
 box. As such, my <a href="https://gitlab.com/slotThe/dotfiles/-/blob/460060b7b5e164e6b892397e264b0da470ed74c9/emacs/.config/emacs/lisp/erc-config.el">ERC config</a> has already grown quite a
 bit.<!--
---><label for="sn-2" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="sidenote">Though it’s still much smaller than whatever it is that WeeChat
-auto-generates :)</div><!--
+--><label for="sn-2" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Though it’s still much smaller than whatever it is that WeeChat
+auto-generates :)<span class="sidenote-close">]]</span></div><!--
 --> The following are a few tweaks that improve my experience
 greatly.
 <h3 id="mark-the-current-frame-as-urgent">Mark the current frame as urgent<a href="#mark-the-current-frame-as-urgent" class="floatleft sec-link">§</a></h3>
@@ -519,7 +519,7 @@ As always, Emacs delivers.
 The code for <code>notmuch-mua-attachment-check</code> is relatively straightforward,
 and worth a look if we want to imitate this kind of behaviour for other headers.
 A simplified<!--
---><label for="sn-3" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="sidenote">Looking for an attachment is complicated insofar as there are some ways the regular expression might match,
+--><label for="sn-3" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Looking for an attachment is complicated insofar as there are some ways the regular expression might match,
 which however <em>don’t</em> indicate that anything needs to be done.
 The real code looks at this by observing text properties of the matches.
 However, this is not important for what follows, so I simply omitted it.
@@ -553,7 +553,7 @@ If you’re interested:
 <span class="w">     </span><span class="nv">finally</span><span class="w"> </span><span class="nb">return</span><span class="w"> </span><span class="no">nil</span><span class="p">)))</span>
 </pre></div>
 <p></p>
-Alternatively, check the source code of <code>notmuch-mua-attachment-check</code> directly.</div><!--
+Alternatively, check the source code of <code>notmuch-mua-attachment-check</code> directly.<span class="sidenote-close">]]</span></div><!--
 --> version goes as follows:
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">notmuch-mua-attachment-check</span><span class="w"> </span><span class="p">()</span>
@@ -624,8 +624,8 @@ However, with a bit of hacking around this turns out to be quite fixable:
 If you use zsh and eshell together, <span class="nowrap">you—</span>like <span class="nowrap">me—</span>will soon be annoyed at the fact that the two programs use separate history files.
 However, unification is not as easy as <code>(setq eshell-history-file-name "~/.config/zsh/zsh_history")</code>,
 since zsh stores its history file in a metafied format.<!--
---><label for="sn-4" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="sidenote">For whatever reason, when any character from the <code>0x80</code>–<code>0x9F</code> range is encountered
-the “Meta character” <code>0x83</code> is inserted and the following character gets <span class="small-caps">xor</span>ed with 32.</div><!--
+--><label for="sn-4" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>For whatever reason, when any character from the <code>0x80</code>–<code>0x9F</code> range is encountered
+the “Meta character” <code>0x83</code> is inserted and the following character gets <span class="small-caps">xor</span>ed with 32.<span class="sidenote-close">]]</span></div><!--
 -->
 This means that,
 on the eshell side,
@@ -648,10 +648,10 @@ history keeps track of a bit of metadata, and is specified in a
 <p></p>
 Newlines are replaced by <code>\n</code> (the two characters) and backslashes are
 replaced by <code>\\</code>.<!--
---><label for="sn-5" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-5" class="margin-toggle" /><div class="sidenote">I don’t think there’s user-facing documentation for this, interestingly enough.
+--><label for="sn-5" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-5" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>I don’t think there’s user-facing documentation for this, interestingly enough.
 I had to dig through fish’s
 <a href="https://github.com/fish-shell/fish-shell/blob/fe3c42af9e605937b52e856d77c50b81cb082fc2/src/history/yaml_backend.rs">source</a>
-for it!</div><!--
+for it!<span class="sidenote-close">]]</span></div><!--
 -->
 <p></p>
 Reading this history is a bit more complicated than for zsh, since we
@@ -715,10 +715,10 @@ complicated operation, since fish already does.
 <a href="https://github.com/ajeetdsouza/zoxide">Zoxide</a> is a rewrite
 of the original <a href="https://github.com/rupa/z"><code>z</code></a> shell script
 to quickly jump around directories.<!--
---><label for="sn-6" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-6" class="margin-toggle" /><div class="sidenote">Eshell’s own <code>cd=</code> command only keeps track of the last <code>n</code> directories without filtering or ranking anything.
+--><label for="sn-6" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-6" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Eshell’s own <code>cd=</code> command only keeps track of the last <code>n</code> directories without filtering or ranking anything.
 I know about <a href="https://github.com/xuchunyang/eshell-z">eshell-z</a>,
 but since I’m using zoxide within zsh anyways
-it seems prudent to not depend on an additional package here.</div><!--
+it seems prudent to not depend on an additional package here.<span class="sidenote-close">]]</span></div><!--
 -->
 Basically, it keeps a history of your most visited directories<!--
 --><span class="nowrap">—</span>ranked by <a href="https://github.com/ajeetdsouza/zoxide/wiki/Algorithm">frecency</a><span class="nowrap">—</span><!--
@@ -765,8 +765,8 @@ it will be returned exactly as-is:
 While this is expected behaviour, it gravely messes with awesome tools like paredit.
 As I’m in the <span class="nowrap">habit—</span>using the power of <a href="https://github.com/purcell/whole-line-or-region">whole-line-or-region</a><span class="nowrap">—</span>of lazily copying with <code>M-w</code> all the time,
 this poses a problem.<!--
---><label for="sn-7" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-7" class="margin-toggle" /><div class="sidenote">Of course, the <em>real problem</em> is my lack of discipline,
-but I’m certainly not going to change my habits if I can instead change my editor around me!</div><!--
+--><label for="sn-7" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-7" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Of course, the <em>real problem</em> is my lack of discipline,
+but I’m certainly not going to change my habits if I can instead change my editor around me!<span class="sidenote-close">]]</span></div><!--
 -->
 <p></p>
 The solution, thankfully, does not involve all that much code.
@@ -785,9 +785,9 @@ one can get a result that approximates a sane solution!
 <h2 id="converting-markdown-to-element-flavoured-html">Converting markdown to Element-flavoured <span class="small-caps">html</span><a href="#converting-markdown-to-element-flavoured-html" class="floatleft sec-link">§</a></h2>
 <p></p>
 As sad as it makes me, lots of online communities don’t have a dedicated IRC channel anymore, preferring to use the likes of <a href="https://matrix.org/">Matrix</a><!--
---><label for="sn-8" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-8" class="margin-toggle" /><div class="sidenote">Or, even worse, Discord.
+--><label for="sn-8" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-8" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Or, even worse, Discord.
 But this just means I will not participate in that particular community,
-so there’s nothing more to be said on that front.</div><!--
+so there’s nothing more to be said on that front.<span class="sidenote-close">]]</span></div><!--
 --> instead.
 Seemingly, the only client that’s actually usable is the very heavy, electron laden, <a href="https://element.io/en">Element</a>.
 It mostly works <em>fine</em> for quick messages,
@@ -839,11 +839,11 @@ inserts the correct <code>span</code> by hand, and just chugs the result into pa
 <p></p>
 In combination with <a href="https://gitlab.com/slotThe/emacs-anywhere">emacs-anywhere</a>,
 I can just bind the conversion and subsequent loading of the message into the clipboard to a key.<!--
---><label for="sn-9" class="margin-toggle">⊕</label><input type="checkbox" id="sn-9" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-9" class="margin-toggle">⊕</label><input type="checkbox" id="sn-9" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 <p></p>
 󠀠
 <p></p>
-<a href="../posts/use-package-vc.html" class="local-link">:vc</a> goes brrrrr</div><!--
+<a href="../posts/use-package-vc.html" class="local-link">:vc</a> goes brrrrr<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">use-package</span><span class="w"> </span><span class="nv">emacs-anywhere</span>

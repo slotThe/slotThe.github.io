@@ -75,12 +75,12 @@ In most languages, there is an obvious candidate for this: the type signature of
 </blockquote>
 <p></p>
 This still holds true two years later,<!--
---><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote">See, among others probably,
+--><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>See, among others probably,
 <a href="https://github.com/emacs-lsp/lsp-haskell/issues/151">emacs-lsp/lsp-haskell#151</a>,
 <a href="https://github.com/emacs-lsp/lsp-haskell/pull/187">emacs-lsp/lsp-haskell#187</a>,
 <a href="https://github.com/emacs-lsp/lsp-mode/issues/4362">emacs-lsp/lsp-mode#4362</a>,
 <a href="https://github.com/haskell/haskell-language-server/issues/4724">haskell/haskell-language-server#4724</a>, and
-<a href="https://github.com/emacs-lsp/lsp-mode/pull/1740">emacs-lsp/lsp-mode#1740</a>.</div><!--
+<a href="https://github.com/emacs-lsp/lsp-mode/pull/1740">emacs-lsp/lsp-mode#1740</a>.<span class="sidenote-close">]]</span></div><!--
 -->
 but this is as good of an excuse as any to become a bit more familiar with the eglot codebase.
 Plus, customising Emacs is just <em>so much fun</em>.
@@ -88,9 +88,9 @@ Plus, customising Emacs is just <em>so much fun</em>.
 <p></p>
 Different language servers behave a bit differently here,
 but the default for all of them is pretty “meh”.<!--
---><label for="sn-1" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="sidenote">To be clear, I don’t think these are shortcomings of the individual language servers,
+--><label for="sn-1" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>To be clear, I don’t think these are shortcomings of the individual language servers,
 it’s just that there’s a mismatch with the integration into Emacs’s <span class="small-caps">lsp</span> client landscape.
-Breaking long things into several lines is quite normal, after all.</div><!--
+Breaking long things into several lines is quite normal, after all.<span class="sidenote-close">]]</span></div><!--
 -->
 <ul>
 <li><p></p>
@@ -107,8 +107,8 @@ Breaking long things into several lines is quite normal, after all.</div><!--
 
 I will draw your attention to the second line in the minibuffer;
 the first is just additional context,<!--
---><label for="sn-2" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="sidenote">I do like eglot’s default behaviour of showing that we’re inside of a function call and
-which argument is currently being filled in!</div><!--
+--><label for="sn-2" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>I do like eglot’s default behaviour of showing that we’re inside of a function call and
+which argument is currently being filled in!<span class="sidenote-close">]]</span></div><!--
 -->
 and the third shows available code actions.
 What eglot shows me is that <code>apply_ctx</code> is a method of the <code>Type</code> type,
@@ -316,7 +316,7 @@ It originally started with some Rust-specific code given in
 and was then generalised to fit other <span class="small-caps">lsp</span> servers.
 You can try throwing servers not listed above at it as well,
 but since the implementation is relatively brittle it’ll probably need some adjustments.<!--
---><label for="sn-3" class="margin-toggle">⊕</label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="marginnote">Needs at least <code>cl-lib.el</code>, <code>dash.el</code>, and <code>s.el</code> to work.</div><!--
+--><label for="sn-3" class="margin-toggle">⊕</label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>Needs at least <code>cl-lib.el</code>, <code>dash.el</code>, and <code>s.el</code> to work.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">eglot-hover--hl-string</span><span class="w"> </span><span class="p">(</span><span class="nv">str</span><span class="w"> </span><span class="nv">mode</span><span class="p">)</span>

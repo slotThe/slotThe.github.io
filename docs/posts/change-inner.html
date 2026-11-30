@@ -57,7 +57,7 @@
         <article>
     <div class="header">
       26th Aug 2023–29th Aug 2023
-        <span class="ws">  ·   <span title="1751 words">8 min read</span>   ·  </span>
+        <span class="ws">  ·   <span title="1752 words">8 min read</span>   ·  </span>
         <span class="ws"><a title="All pages tagged '#emacs'." href="../tags/emacs.html" rel="tag">#emacs</a></span>
       </div>
     <h1 class="post-title">Change the Insides of an S-Expression in Emacs</h1>
@@ -78,10 +78,10 @@
 </ul>
   </details>
 <!--
---><label for="sn-0" class="margin-toggle">⊕</label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="marginnote">The term “S-expression” is not super accurate,
+--><label for="sn-0" class="margin-toggle">⊕</label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>The term “S-expression” is not super accurate,
 and should be substituted with something like “semantic unit” instead,
 as I’m also talking about things that aren’t necessarily S-expressions as Emacs knows them.
-I mainly chose the term for brevity, and because it’s hopefully more <span class="nowrap">familiar—</span>and thus less <span class="nowrap">scary—</span>to the reader.</div><!--
+I mainly chose the term for brevity, and because it’s hopefully more <span class="nowrap">familiar—</span>and thus less <span class="nowrap">scary—</span>to the reader.<span class="sidenote-close">]]</span></div><!--
 -->I have to make a confession:
 I have an <a href="https://github.com/emacs-evil/evil">evil</a> <span class="nowrap">past—</span>literally.
 Having switched to vanilla Emacs keybindings a while ago,
@@ -153,9 +153,9 @@ which is defined like so:
 <p></p>
 Notice the invocations of <code>(skip-chars-forward er--space-str)</code>;
 if we start with<!--
---><label for="sn-1" class="margin-toggle">⊕</label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="marginnote">As is common,
+--><label for="sn-1" class="margin-toggle">⊕</label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>As is common,
 I will use <code>|</code>
-to indicate the position of the point.</div><!--
+to indicate the position of the point.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-javascript" style="padding-left: 1em;"><pre><span></span><span class="kd">var</span><span class="w"> </span><span class="nx">foo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">bar</span><span class="p">(</span><span class="o">|</span>
@@ -170,7 +170,7 @@ Mystery solved, right?
 Maybe, but having to redefine that function for this package alone
 feels wrong to me.
 This got me looking into the internals of change-inner,<!--
---><label for="sn-2" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="sidenote">I wish I hadn’t.</div><!--
+--><label for="sn-2" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>I wish I hadn’t.<span class="sidenote-close">]]</span></div><!--
 -->
 in order to see where the problem <em>actually</em> lies.
 <h2 id="inside-change-inner">Inside change-inner<a href="#inside-change-inner" class="floatleft sec-link">§</a></h2>
@@ -181,12 +181,12 @@ Taking a closer look at <code>change-inner*</code><!--
 After some initial book keeping,
 the area surrounding the point is expanded,
 looking for the innermost expression matching the parameters:<!--
---><label for="sn-3" class="margin-toggle">⊕</label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-3" class="margin-toggle">⊕</label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 <p></p>
 󠀠
 <p></p>
 <code>q-char</code> is the char that the user input,
-but quoted as a regular expression via <code>regexp-quote</code>.</div><!--
+but quoted as a regular expression via <code>regexp-quote</code>.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nv">er--expand-region-1</span><span class="p">)</span>
@@ -208,10 +208,10 @@ The idea is to start in a situation like this
 </pre></div>
 <p></p>
 and expand until we encompass the whole list<!--
---><label for="sn-4" class="margin-toggle">⊕</label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-4" class="margin-toggle">⊕</label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 <p></p>
 As you’ve probably already guessed,
-the <code>^</code>’s are supposed to signal the marked region.</div><!--
+the <code>^</code>’s are supposed to signal the marked region.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="o">'</span><span class="p">(</span><span class="w"> </span><span class="s">&quot;one&quot;</span><span class="w"> </span><span class="s">&quot;t|wo&quot;</span><span class="w"> </span><span class="s">&quot;three&quot;</span><span class="w"> </span><span class="s">&quot;four&quot;</span><span class="w"> </span><span class="p">)</span>
@@ -237,17 +237,17 @@ Because in a situation like
 </pre></div>
 <p></p>
 The expansion would immediately encompass the whole list,<!--
---><label for="sn-5" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-5" class="margin-toggle" /><div class="sidenote">As in
+--><label for="sn-5" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-5" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>As in
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="ss">'|</span><span class="p">(</span><span class="w"> </span><span class="s">&quot;one&quot;</span><span class="w"> </span><span class="s">&quot;two&quot;</span><span class="w"> </span><span class="s">&quot;three&quot;</span><span class="w"> </span><span class="s">&quot;four&quot;</span><span class="w"> </span><span class="p">)</span>
 <span class="c1">; ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>
-</pre></div></div><!--
+</pre></div><span class="sidenote-close">]]</span></div><!--
 -->
 and its innards wouldn’t be available to expand-region’s contraction history.
 The “trick” is to actually expand <em>further</em> than necessary;
 looping through the <code>while</code> above until one inevitably hits <code>(point-min)</code> and stops expanding.
 This triggers yet another bit of code that then recurses with prefilled arguments<!--
---><label for="sn-6" class="margin-toggle">⊕</label><input type="checkbox" id="sn-6" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-6" class="margin-toggle">⊕</label><input type="checkbox" id="sn-6" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 <p></p>
 󠀠
 <p></p>
@@ -255,7 +255,7 @@ This triggers yet another bit of code that then recurses with prefilled argument
 if the function was called with that,
 we have already recursed once, so stop.
 <code>char</code> is the character that the user actually input.
-<code>starting-point</code> is the position of the point before anything happened.</div><!--
+<code>starting-point</code> is the position of the point before anything happened.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nv">not</span><span class="w"> </span><span class="p">(</span><span class="nf">looking-at</span><span class="w"> </span><span class="nv">q-char</span><span class="p">))</span>
@@ -282,7 +282,7 @@ and<!--
 </pre></div>
 <p></p>
 This now expands correctly.<!--
---><label for="sn-7" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-7" class="margin-toggle" /><div class="sidenote">Actually,
+--><label for="sn-7" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-7" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Actually,
 the searching also has a different, actual, use.
 When in a situation like
 
@@ -296,7 +296,7 @@ One might want to change the <span class="nowrap">string—</span>indeed,
 </pre></div>
 <p></p>
 This is one of the great features of Vim’s <code>ci"</code>,
-and certainly something to preserve.</div><!--
+and certainly something to preserve.<span class="sidenote-close">]]</span></div><!--
 -->
 <h3 id="puni-to-the-rescue">Puni to the rescue<a href="#puni-to-the-rescue" class="floatleft sec-link">§</a></h3>
 <p></p>
@@ -312,7 +312,7 @@ but it works for a broader range of languages than the former,
 while comprising of a much smaller code-base<!--
 --><span class="nowrap">—</span>and even fewer language-specific <span class="nowrap">bits—</span><!--
 -->than the latter.<!--
---><label for="sn-8" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-8" class="margin-toggle" /><div class="sidenote">Puni achieves this by relying on Emacs’s built-in functions.</div><!--
+--><label for="sn-8" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-8" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Puni achieves this by relying on Emacs’s built-in functions.<span class="sidenote-close">]]</span></div><!--
 -->
 While I still prefer paredit for lisps,
 puni has become my de facto standard for language-agnostic parenthesis handling.
@@ -383,11 +383,11 @@ As such, puni will (incorrectly) conclude that we were not at the start of the e
 <p></p>
 One could try to cram some whitespace handling into this,
 but who says we don’t run into other issues then?<!--
---><label for="sn-9" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-9" class="margin-toggle" /><div class="sidenote">The real reason,
+--><label for="sn-9" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-9" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>The real reason,
 of course,
 is that I just wanted my code to work <em>right now</em>,
 instead of having to wait for upstream to fix something.
-At some point this should definitely be fixed in puni, though.</div><!--
+At some point this should definitely be fixed in puni, though.<span class="sidenote-close">]]</span></div><!--
 -->
 In fact, <code>puni-expand-region</code> is written in such a way
 that it tries out different expansion strategies until one <span class="nowrap">succeeds—</span>why not just quiet the error?
@@ -424,7 +424,7 @@ in order to kill around the parentheses; e.g.,
 For obvious reasons,
 I will not submit this upstream to change-inner,
 but it will instead live in my personal configuration.<!--
---><label for="sn-10" class="margin-toggle">⊕</label><input type="checkbox" id="sn-10" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-10" class="margin-toggle">⊕</label><input type="checkbox" id="sn-10" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 <p></p>
 󠀠
 <p></p>
@@ -443,7 +443,7 @@ but it will instead live in my personal configuration.<!--
 󠀠
 <p></p>
 Using a recursive local function also incidentally fixes <a href="https://github.com/magnars/change-inner.el/issues/9">#9</a>.
-Nice.</div><!--
+Nice.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">cl-defun</span><span class="w"> </span><span class="nv">slot/change-sexp</span><span class="w"> </span><span class="p">(</span><span class="kp">&amp;key</span><span class="w"> </span><span class="nv">search-for</span><span class="w"> </span><span class="nv">mode</span><span class="p">)</span>
@@ -504,7 +504,7 @@ One can bind killing the innards to <code>M-i</code>,
 and killing everything to <code>M-o</code>,
 as change-inner suggests.
 Alternatively, and this is what I do,<!--
---><label for="sn-11" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-11" class="margin-toggle" /><div class="sidenote"><code>M-o</code> will never be something other than <code>other-window</code>.</div><!--
+--><label for="sn-11" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-11" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span><code>M-o</code> will never be something other than <code>other-window</code>.<span class="sidenote-close">]]</span></div><!--
 -->
 a second small helper function is swiftly written,
 such that only one keybinding is needed:

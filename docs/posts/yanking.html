@@ -68,7 +68,7 @@
 </ul>
   </details>
 Copying, killing, and yanking<!--
---><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote">Also known as copying, cutting, and pasting in every other context ever.</div><!--
+--><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Also known as copying, cutting, and pasting in every other context ever.<span class="sidenote-close">]]</span></div><!--
 --> text in Emacs is quite straightforward,
 and very little is done to manipulate the contents of the string during these operations.
 Rightfully so, of course,
@@ -93,9 +93,9 @@ One way to do that would be to navigate to it,
 set the mark with <code>M-SPC</code>,
 jump to its end with <code>M-C-f</code>,
 and save everything to the kill ring with <code>M-w</code>.<!--
---><label for="sn-1" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="sidenote">One might also use <code>C-k C-y</code> (<code>paredit-kill</code> followed by <code>yank</code>) instead of <code>M-SPC M-C-f M-w</code>,
+--><label for="sn-1" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-1" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>One might also use <code>C-k C-y</code> (<code>paredit-kill</code> followed by <code>yank</code>) instead of <code>M-SPC M-C-f M-w</code>,
 but that only works at the end of an expression.
-Plus, what <code>paredit-kill</code> kills might be more than the current line.</div><!--
+Plus, what <code>paredit-kill</code> kills might be more than the current line.<span class="sidenote-close">]]</span></div><!--
 -->
 This works, but it feels a bit slow sometimes,
 even when navigating to the expression is fast thanks to
@@ -119,27 +119,27 @@ This is especially troublesome when one uses
 All of this would be fixed with a version of <code>yank</code> that correctly trims off these extraneous parentheses
 before yanking the killed text into the buffer.
 Let’s make one.<!--
---><label for="sn-2" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="sidenote">Doing it this way also has the added benefit of working for every major mode,
+--><label for="sn-2" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-2" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>Doing it this way also has the added benefit of working for every major mode,
 not just ones where I happen to use paredit
-(or <a href="https://github.com/AmaiKinono/puni">puni</a>).</div><!--
+(or <a href="https://github.com/AmaiKinono/puni">puni</a>).<span class="sidenote-close">]]</span></div><!--
 -->
 <h2 id="an-approximate-solution">An approximate solution<a href="#an-approximate-solution" class="floatleft sec-link">§</a></h2>
 <p></p>
 We first create a small function that gives us some info about how many
 open delimiters<!--
---><label for="sn-3" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="sidenote">By “delimiter” I mean parentheses, square brackets, and curly braces.</div><!--
+--><label for="sn-3" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-3" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>By “delimiter” I mean parentheses, square brackets, and curly braces.<span class="sidenote-close">]]</span></div><!--
 --> there are in the current buffer.
 The implementation is straightforward,
 we just need to make sure to take care of a few special cases<!--
 --><span class="nowrap">—</span>and I almost certainly missed <span class="nowrap">one—</span><!--
 -->like delimiters appearing inside of strings or comments.<!--
---><label for="sn-4" class="margin-toggle">⊕</label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="marginnote">󠀠
+--><label for="sn-4" class="margin-toggle">⊕</label><input type="checkbox" id="sn-4" class="margin-toggle" /><div class="marginnote"><span class="sidenote-open">[[</span>󠀠
 <p></p>
 󠀠
 <p></p>
 󠀠
 <p></p>
-This code now also lives <a href="https://github.com/slotThe/yank-delimiters">here</a>.</div><!--
+This code now also lives <a href="https://github.com/slotThe/yank-delimiters">here</a>.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">slot/get-delimiters</span><span class="w"> </span><span class="p">()</span>

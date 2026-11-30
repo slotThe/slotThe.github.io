@@ -114,7 +114,7 @@ Thankfully, since <code>replace.el</code> sports a decent <span class="small-cap
 <code>query-replace</code> that accepts multiple arguments turns out to be easy
 enough. The high-level overview is this: we read in multiple queries
 until an empty input is given,<!--
---><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote">This isn’t <em>quite</em> what’s actually done, but it’s the right mental
+--><label for="sn-0" class="margin-toggle sidenote-number"></label><input type="checkbox" id="sn-0" class="margin-toggle" /><div class="sidenote"><span class="sidenote-open">[[</span>This isn’t <em>quite</em> what’s actually done, but it’s the right mental
 model to have (since this is how the function behaves). The gory
 details are that we use the fact that <code>replace.el</code>’s default
 suggestion is always the last query that was entered by the user.
@@ -123,7 +123,7 @@ What happens on an empty input is quite deep in the bowels of
 functions sounds like a real pain, leaning on that functionality
 suddenly appears much more reasonable. Thus, when we get back a
 query that has already been entered in one way or another, we bail
-out.</div><!--
+out.<span class="sidenote-close">]]</span></div><!--
 --> build up a regular expression of the
 form <code>"\\(?:query-1\\|query-2\\|…\\)"</code>, <span class="nowrap">and—</span>when it comes to
 <span class="nowrap">replacing—</span>test the current thing to be replaced against all of the

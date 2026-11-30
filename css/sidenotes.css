@@ -5,13 +5,10 @@
    and modified to fit my website's theme.
 */
 
-body {
-    counter-reset: sidenote-counter;
-}
 
-.sidenote,
-.marginnote,
-.marginnote-left {
+body{counter-reset:sidenote-counter}
+
+.sidenote, .marginnote, .marginnote-left {
     float: right;
     clear: right;
     margin-right: -56%;
@@ -53,8 +50,7 @@ body {
    block code in side and marginnotes gets a vertical (!) scrollbar no
    matter what; disable that.
 */
-div .marginnote pre,
-div .sidenote pre {
+div .marginnote pre, div .sidenote pre {
     overflow-y: hidden;
 }
 
@@ -129,9 +125,7 @@ label.margin-toggle:not(.sidenote-number) {
         display: inline;
     }
 
-    .sidenote,
-    .marginnote,
-    .marginnote-left {
+    .sidenote, .marginnote, .marginnote-left {
         display: none;
     }
 
@@ -180,3 +174,7 @@ figure {                          /* Big screens */
         max-width: 100%;
     }
 }
+
+/* Sidenotes have this to indicate an opening/closing sidenotes in css-less
+   environments. */
+span.sidenote-open,span.sidenote-close{visibility:hidden}
