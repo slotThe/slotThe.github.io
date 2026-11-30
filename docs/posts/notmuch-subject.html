@@ -81,13 +81,13 @@ If you’re interested:
 <span class="w">  </span><span class="c1">;; Limit search from reaching other possible</span>
 <span class="w">  </span><span class="c1">;; parts of the message</span>
 <span class="w">  </span><span class="p">(</span><span class="k">let</span><span class="w"> </span><span class="p">((</span><span class="nv">search-limit</span>
-<span class="w">         </span><span class="p">(</span><span class="nf">search-forward</span><span class="w"> </span><span class="s">&quot;\n&lt;#&quot;</span><span class="w"> </span><span class="no">nil</span><span class="w"> </span><span class="no">t</span><span class="p">)))</span>
+<span class="w">         </span><span class="p">(</span><span class="nf">search-forward</span><span class="w"> </span><span class="s">"\n&lt;#"</span><span class="w"> </span><span class="no">nil</span><span class="w"> </span><span class="no">t</span><span class="p">)))</span>
 <span class="w">    </span><span class="p">(</span><span class="nv">message-goto-body</span><span class="p">)</span>
 <span class="w">    </span><span class="p">(</span><span class="nb">cl-loop</span>
 <span class="w">     </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nf">re-search-forward</span>
 <span class="w">             </span><span class="nv">notmuch-mua-attachment-regexp</span>
 <span class="w">             </span><span class="nv">search-limit</span><span class="w"> </span><span class="no">t</span><span class="p">)</span>
-<span class="w">     </span><span class="c1">;; For every instance of the &quot;attachment&quot;</span>
+<span class="w">     </span><span class="c1">;; For every instance of the "attachment"</span>
 <span class="w">     </span><span class="c1">;; string found, examine the text</span>
 <span class="w">     </span><span class="c1">;; properties.  If the text has either a</span>
 <span class="w">     </span><span class="c1">;; `face' or `syntax-table' property then</span>
@@ -106,29 +106,29 @@ Alternatively, check the source code of <code>notmuch-mua-attachment-check</code
 --> version goes as follows:
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">notmuch-mua-attachment-check</span><span class="w"> </span><span class="p">()</span>
-<span class="w">  </span><span class="s">&quot;Signal an error an attachement is expected but missing.</span>
+<span class="w">  </span><span class="s">"Signal an error an attachement is expected but missing.</span>
 
 <span class="s">Signal an error if the message text indicates that an attachment</span>
 <span class="s">is expected but no MML referencing an attachment is found.</span>
 
-<span class="s">Typically this is added to </span><span class="ss">`notmuch-mua-send-hook'</span><span class="s">.&quot;</span>
+<span class="s">Typically this is added to </span><span class="ss">`notmuch-mua-send-hook'</span><span class="s">."</span>
 <span class="w">  </span><span class="p">(</span><span class="nb">when</span><span class="w"> </span><span class="p">(</span><span class="k">and</span>
 <span class="w">         </span><span class="c1">;; When the message mentions attachment...</span>
 <span class="w">         </span><span class="p">(</span><span class="k">save-excursion</span>
 <span class="w">           </span><span class="p">(</span><span class="nv">message-goto-body</span><span class="p">)</span>
 <span class="w">           </span><span class="c1">;; Limit search from reaching other possible parts of the message</span>
-<span class="w">           </span><span class="p">(</span><span class="k">let</span><span class="w"> </span><span class="p">((</span><span class="nv">search-limit</span><span class="w"> </span><span class="p">(</span><span class="nf">search-forward</span><span class="w"> </span><span class="s">&quot;\n&lt;#&quot;</span><span class="w"> </span><span class="no">nil</span><span class="w"> </span><span class="no">t</span><span class="p">)))</span>
+<span class="w">           </span><span class="p">(</span><span class="k">let</span><span class="w"> </span><span class="p">((</span><span class="nv">search-limit</span><span class="w"> </span><span class="p">(</span><span class="nf">search-forward</span><span class="w"> </span><span class="s">"\n&lt;#"</span><span class="w"> </span><span class="no">nil</span><span class="w"> </span><span class="no">t</span><span class="p">)))</span>
 <span class="w">             </span><span class="p">(</span><span class="nv">message-goto-body</span><span class="p">)</span>
 <span class="w">             </span><span class="p">(</span><span class="nf">re-search-forward</span><span class="w"> </span><span class="nv">notmuch-mua-attachment-regexp</span><span class="w"> </span><span class="nv">search-limit</span><span class="w"> </span><span class="no">t</span><span class="p">)))</span>
 <span class="w">         </span><span class="c1">;; ...but doesn't have a part with a filename...</span>
 <span class="w">         </span><span class="p">(</span><span class="k">save-excursion</span>
 <span class="w">           </span><span class="p">(</span><span class="nv">message-goto-body</span><span class="p">)</span>
-<span class="w">           </span><span class="p">(</span><span class="nv">not</span><span class="w"> </span><span class="p">(</span><span class="nf">re-search-forward</span><span class="w"> </span><span class="s">&quot;^&lt;#part [^&gt;]*filename=&quot;</span><span class="w"> </span><span class="no">nil</span><span class="w"> </span><span class="no">t</span><span class="p">)))</span>
+<span class="w">           </span><span class="p">(</span><span class="nv">not</span><span class="w"> </span><span class="p">(</span><span class="nf">re-search-forward</span><span class="w"> </span><span class="s">"^&lt;#part [^&gt;]*filename="</span><span class="w"> </span><span class="no">nil</span><span class="w"> </span><span class="no">t</span><span class="p">)))</span>
 <span class="w">         </span><span class="c1">;; ...and that's not okay...</span>
 <span class="w">         </span><span class="p">(</span><span class="nv">not</span>
-<span class="w">          </span><span class="p">(</span><span class="nv">y-or-n-p</span><span class="w"> </span><span class="s">&quot;Attachment mentioned, but no attachment - is that okay?&quot;</span><span class="p">)))</span>
+<span class="w">          </span><span class="p">(</span><span class="nv">y-or-n-p</span><span class="w"> </span><span class="s">"Attachment mentioned, but no attachment - is that okay?"</span><span class="p">)))</span>
 <span class="w">    </span><span class="c1">;; ...signal an error.</span>
-<span class="w">    </span><span class="p">(</span><span class="ne">error</span><span class="w"> </span><span class="s">&quot;Missing attachment&quot;</span><span class="p">)))</span>
+<span class="w">    </span><span class="p">(</span><span class="ne">error</span><span class="w"> </span><span class="s">"Missing attachment"</span><span class="p">)))</span>
 </pre></div>
 <p></p>
 There is nothing fancy happening here,
@@ -145,9 +145,9 @@ check for a certain regular expression, whitespace, and say something if it matc
 <span class="w">  </span><span class="p">(</span><span class="k">or</span><span class="w"> </span><span class="p">(</span><span class="k">save-excursion</span>
 <span class="w">        </span><span class="p">(</span><span class="nv">message-goto-subject</span><span class="p">)</span>
 <span class="w">        </span><span class="p">(</span><span class="nv">message-beginning-of-header</span><span class="w"> </span><span class="no">t</span><span class="p">)</span>
-<span class="w">        </span><span class="p">(</span><span class="nv">not</span><span class="w"> </span><span class="p">(</span><span class="nv">looking-at-p</span><span class="w"> </span><span class="s">&quot;[[:blank:]]*$&quot;</span><span class="p">)))</span>
-<span class="w">      </span><span class="p">(</span><span class="nv">y-or-n-p</span><span class="w"> </span><span class="s">&quot;No subject given – still send?&quot;</span><span class="p">)</span>
-<span class="w">      </span><span class="p">(</span><span class="ne">error</span><span class="w"> </span><span class="s">&quot;No subject&quot;</span><span class="p">)))</span>
+<span class="w">        </span><span class="p">(</span><span class="nv">not</span><span class="w"> </span><span class="p">(</span><span class="nv">looking-at-p</span><span class="w"> </span><span class="s">"[[:blank:]]*$"</span><span class="p">)))</span>
+<span class="w">      </span><span class="p">(</span><span class="nv">y-or-n-p</span><span class="w"> </span><span class="s">"No subject given – still send?"</span><span class="p">)</span>
+<span class="w">      </span><span class="p">(</span><span class="ne">error</span><span class="w"> </span><span class="s">"No subject"</span><span class="p">)))</span>
 </pre></div>
 <p></p>
 All one has to do is to execute this before sending a mail:

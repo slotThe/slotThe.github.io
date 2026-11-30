@@ -89,7 +89,7 @@ that are not on any popular archive straight from source. Especially
 the latter package resulted in an almost seemless integration with the
 rest of my configuration; for example:
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">use-package</span><span class="w"> </span><span class="nv">math-delimiters</span>
-<span class="w">  </span><span class="nb">:quelpa</span><span class="w"> </span><span class="p">(</span><span class="nv">math-delimiters</span><span class="w"> </span><span class="nb">:fetcher</span><span class="w"> </span><span class="nv">github</span><span class="w"> </span><span class="nb">:repo</span><span class="w"> </span><span class="s">&quot;oantolin/math-delimiters&quot;</span><span class="p">))</span>
+<span class="w">  </span><span class="nb">:quelpa</span><span class="w"> </span><span class="p">(</span><span class="nv">math-delimiters</span><span class="w"> </span><span class="nb">:fetcher</span><span class="w"> </span><span class="nv">github</span><span class="w"> </span><span class="nb">:repo</span><span class="w"> </span><span class="s">"oantolin/math-delimiters"</span><span class="p">))</span>
 </pre></div>
 <p></p>
 <a href="https://git.savannah.gnu.org/cgit/emacs.git/commit/?id=5fa2f116799b8a7c17ff6eedd6e1b1af077c116b">Recently</a>, Emacs added built-in capabilities for
@@ -129,21 +129,21 @@ declaration of X itself.
 <p></p>
 So, let’s take the easy way out and write a small wrapper:
 
-<div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">cl-defun</span><span class="w"> </span><span class="nv">slot/vc-install</span><span class="w"> </span><span class="p">(</span><span class="kp">&amp;key</span><span class="w"> </span><span class="p">(</span><span class="nv">fetcher</span><span class="w"> </span><span class="s">&quot;github&quot;</span><span class="p">)</span><span class="w"> </span><span class="nv">repo</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="nv">rev</span><span class="w"> </span><span class="nv">backend</span><span class="p">)</span>
-<span class="w">  </span><span class="s">&quot;Install a package from a remote if it's not already installed.</span>
+<div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">cl-defun</span><span class="w"> </span><span class="nv">slot/vc-install</span><span class="w"> </span><span class="p">(</span><span class="kp">&amp;key</span><span class="w"> </span><span class="p">(</span><span class="nv">fetcher</span><span class="w"> </span><span class="s">"github"</span><span class="p">)</span><span class="w"> </span><span class="nv">repo</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="nv">rev</span><span class="w"> </span><span class="nv">backend</span><span class="p">)</span>
+<span class="w">  </span><span class="s">"Install a package from a remote if it's not already installed.</span>
 <span class="s">This is a thin wrapper around </span><span class="ss">`package-vc-install'</span><span class="s"> in order to</span>
 <span class="s">make non-interactive usage more ergonomic.  Takes the following</span>
 <span class="s">named arguments:</span>
 
-<span class="s">- FETCHER the remote where to get the package (e.g., \&quot;gitlab\&quot;).</span>
-<span class="s">  If omitted, this defaults to \&quot;github\&quot;.</span>
+<span class="s">- FETCHER the remote where to get the package (e.g., \"gitlab\").</span>
+<span class="s">  If omitted, this defaults to \"github\".</span>
 
 <span class="s">- REPO should be the name of the repository (e.g.,</span>
-<span class="s">  \&quot;slotThe/arXiv-citation\&quot;.</span>
+<span class="s">  \"slotThe/arXiv-citation\".</span>
 
 <span class="s">- NAME, REV, and BACKEND are as in </span><span class="ss">`package-vc-install'</span><span class="s"> (which</span>
-<span class="s">  see).&quot;</span>
-<span class="w">  </span><span class="p">(</span><span class="k">let*</span><span class="w"> </span><span class="p">((</span><span class="nv">url</span><span class="w"> </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">&quot;https://www.%s.com/%s&quot;</span><span class="w"> </span><span class="nv">fetcher</span><span class="w"> </span><span class="nv">repo</span><span class="p">))</span>
+<span class="s">  see)."</span>
+<span class="w">  </span><span class="p">(</span><span class="k">let*</span><span class="w"> </span><span class="p">((</span><span class="nv">url</span><span class="w"> </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">"https://www.%s.com/%s"</span><span class="w"> </span><span class="nv">fetcher</span><span class="w"> </span><span class="nv">repo</span><span class="p">))</span>
 <span class="w">         </span><span class="p">(</span><span class="nv">iname</span><span class="w"> </span><span class="p">(</span><span class="nb">when</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="p">(</span><span class="nf">intern</span><span class="w"> </span><span class="nv">name</span><span class="p">)))</span>
 <span class="w">         </span><span class="p">(</span><span class="nv">pac-name</span><span class="w"> </span><span class="p">(</span><span class="k">or</span><span class="w"> </span><span class="nv">iname</span><span class="w"> </span><span class="p">(</span><span class="nf">intern</span><span class="w"> </span><span class="p">(</span><span class="nv">file-name-base</span><span class="w"> </span><span class="nv">repo</span><span class="p">)))))</span>
 <span class="w">    </span><span class="p">(</span><span class="nb">unless</span><span class="w"> </span><span class="p">(</span><span class="nv">package-installed-p</span><span class="w"> </span><span class="nv">pac-name</span><span class="p">)</span>
@@ -156,12 +156,12 @@ from above:
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="c1">;; Before</span>
 <span class="p">(</span><span class="nb">use-package</span><span class="w"> </span><span class="nv">math-delimiters</span>
-<span class="w">  </span><span class="nb">:quelpa</span><span class="w"> </span><span class="p">(</span><span class="nv">math-delimiters</span><span class="w"> </span><span class="nb">:fetcher</span><span class="w"> </span><span class="nv">github</span><span class="w"> </span><span class="nb">:repo</span><span class="w"> </span><span class="s">&quot;oantolin/math-delimiters&quot;</span><span class="p">))</span>
+<span class="w">  </span><span class="nb">:quelpa</span><span class="w"> </span><span class="p">(</span><span class="nv">math-delimiters</span><span class="w"> </span><span class="nb">:fetcher</span><span class="w"> </span><span class="nv">github</span><span class="w"> </span><span class="nb">:repo</span><span class="w"> </span><span class="s">"oantolin/math-delimiters"</span><span class="p">))</span>
 
 <span class="c1">;; After</span>
 <span class="p">(</span><span class="nb">use-package</span><span class="w"> </span><span class="nv">math-delimiters</span>
-<span class="w">  </span><span class="nb">:init</span><span class="w"> </span><span class="p">(</span><span class="nv">slot/vc-install</span><span class="w"> </span><span class="nb">:fetcher</span><span class="w"> </span><span class="s">&quot;github&quot;</span><span class="w"> </span><span class="nb">:repo</span><span class="w"> </span><span class="s">&quot;oantolin/math-delimiters&quot;</span><span class="p">)</span>
-<span class="w">  </span><span class="c1">;; OR (slot/vc-install :repo &quot;oantolin/math-delimiters&quot;)</span>
+<span class="w">  </span><span class="nb">:init</span><span class="w"> </span><span class="p">(</span><span class="nv">slot/vc-install</span><span class="w"> </span><span class="nb">:fetcher</span><span class="w"> </span><span class="s">"github"</span><span class="w"> </span><span class="nb">:repo</span><span class="w"> </span><span class="s">"oantolin/math-delimiters"</span><span class="p">)</span>
+<span class="w">  </span><span class="c1">;; OR (slot/vc-install :repo "oantolin/math-delimiters")</span>
 <span class="w">  </span><span class="p">)</span>
 </pre></div>
 <p></p>

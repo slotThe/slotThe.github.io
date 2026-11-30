@@ -47,7 +47,7 @@ import Text.Pandoc.Builder (Format (..), HasMeta (setMeta), Many, Pandoc (..), n
 import qualified Text.Pandoc.Builder as Many
 import Text.Pandoc.Citeproc (getReferences)
 import Text.Pandoc.Definition (Block (..), Citation (..), CitationMode (..), Inline (..), MathType (..), MetaValue (..))
-import Text.Pandoc.Options (Extension (..), HTMLMathMethod (..), ReaderOptions (readerExtensions), WriterOptions (..), extensionsFromList)
+import Text.Pandoc.Options (Extension (..), MathMethod (..), ReaderOptions (readerExtensions), WriterOptions (..), extensionsFromList)
 import Text.Pandoc.Shared (isHeaderBlock)
 import Text.Pandoc.SideNoteHTML (usingSideNotesHTML)
 import Text.Pandoc.Templates (compileTemplate)
@@ -630,7 +630,7 @@ mkCleanSnapshot name item = item <$
 -- Compilers
 
 myWriter :: WriterOptions
-myWriter = defaultHakyllWriterOptions{ writerHTMLMathMethod = KaTeX "" }
+myWriter = defaultHakyllWriterOptions{ writerMathMethod = KaTeX "" }
 
 myReader :: ReaderOptions
 myReader = defaultHakyllReaderOptions

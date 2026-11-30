@@ -128,11 +128,11 @@ with a universal argument:
 <div class="highlight-haskell" style="padding-left: 1em;"><pre><span></span><span class="c1">-- uses {-# LANGUAGE LambdaCase #-}</span>
 <span class="nf">orgKey</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="p">(</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">X</span><span class="w"> </span><span class="nb">()</span><span class="p">)</span>
 <span class="nf">orgKey</span><span class="w"> </span><span class="ow">=</span>
-<span class="w">  </span><span class="p">(</span><span class="s">&quot;M-o c&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">withPrefixArgument</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="p">(`</span><span class="n">uncurry</span><span class="p">`</span><span class="w"> </span><span class="n">orgSettings</span><span class="p">)</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nf">\</span><span class="kr">case</span>
+<span class="w">  </span><span class="p">(</span><span class="s">"M-o c"</span><span class="p">,</span><span class="w"> </span><span class="n">withPrefixArgument</span><span class="w"> </span><span class="o">$</span><span class="w"> </span><span class="p">(`</span><span class="n">uncurry</span><span class="p">`</span><span class="w"> </span><span class="n">orgSettings</span><span class="p">)</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nf">\</span><span class="kr">case</span>
 <span class="w">     </span><span class="kt">Raw</span><span class="w"> </span><span class="kr">_</span><span class="w"> </span><span class="ow">-&gt;</span><span class="w"> </span><span class="n">orgPromptPrimary</span><span class="w"> </span><span class="n">promptNoHist</span>
 <span class="w">     </span><span class="kr">_</span><span class="w">     </span><span class="ow">-&gt;</span><span class="w"> </span><span class="n">orgPrompt</span><span class="w">        </span><span class="n">promptNoHist</span><span class="p">)</span>
 <span class="w"> </span><span class="kr">where</span>
-<span class="w">  </span><span class="n">orgSettings</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="p">(</span><span class="s">&quot;TODO&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;~/todos.org&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="n">orgSettings</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="p">(</span><span class="s">"TODO"</span><span class="p">,</span><span class="w"> </span><span class="s">"~/todos.org"</span><span class="p">)</span>
 </pre></div>
 <p></p>
 I’ve found <code>M-u</code> to be quite convenient for <span class="small-caps">xm</span>onad’s universal argument
@@ -142,7 +142,7 @@ and give it your preferred keybinding. For example:
 
 <div class="highlight-haskell" style="padding-left: 1em;"><pre><span></span><span class="nf">main</span><span class="w"> </span><span class="ow">::</span><span class="w"> </span><span class="kt">IO</span><span class="w"> </span><span class="nb">()</span>
 <span class="nf">main</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="n">xmonad</span>
-<span class="w">     </span><span class="o">.</span><span class="w"> </span><span class="n">usePrefixArgument</span><span class="w"> </span><span class="s">&quot;M-u&quot;</span>
+<span class="w">     </span><span class="o">.</span><span class="w"> </span><span class="n">usePrefixArgument</span><span class="w"> </span><span class="s">"M-u"</span>
 <span class="w">     </span><span class="o">$</span><span class="w"> </span><span class="n">def</span><span class="p">{</span><span class="w"> </span><span class="n">modMask</span><span class="w"> </span><span class="ow">=</span><span class="w"> </span><span class="n">mod4Mask</span><span class="w">  </span><span class="c1">-- use &lt;Super&gt; as mod</span>
 <span class="w">          </span><span class="p">}</span>
 </pre></div>

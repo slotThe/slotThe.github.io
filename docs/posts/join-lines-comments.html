@@ -95,7 +95,7 @@ This is a bit annoying, though thankfully it’s not difficult to fix!
 <span class="w">      </span><span class="c1">;; If the appended line started with the fill prefix,</span>
 <span class="w">      </span><span class="c1">;; delete the prefix.</span>
 <span class="w">      </span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">and</span><span class="w"> </span><span class="nv">prefix</span><span class="w"> </span><span class="p">(</span><span class="nf">looking-at</span><span class="w"> </span><span class="nv">prefix</span><span class="p">))</span>
-<span class="w">          </span><span class="p">(</span><span class="nf">replace-match</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="no">t</span><span class="w"> </span><span class="no">t</span><span class="p">))</span>
+<span class="w">          </span><span class="p">(</span><span class="nf">replace-match</span><span class="w"> </span><span class="s">""</span><span class="w"> </span><span class="no">t</span><span class="w"> </span><span class="no">t</span><span class="p">))</span>
 <span class="w">      </span><span class="p">(</span><span class="nv">fixup-whitespace</span><span class="p">))))</span>
 </pre></div>
 <p></p>
@@ -156,7 +156,7 @@ on <a href="https://github.com/slotThe/delete-indentation-comments">Microsoft Gi
 -->
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">delete-indentation</span><span class="w"> </span><span class="p">(</span><span class="kp">&amp;optional</span><span class="w"> </span><span class="nv">arg</span><span class="w"> </span><span class="nv">beg</span><span class="w"> </span><span class="nv">end</span><span class="p">)</span>
-<span class="w">  </span><span class="s">&quot;Join this line to previous and fix up whitespace at join.</span>
+<span class="w">  </span><span class="s">"Join this line to previous and fix up whitespace at join.</span>
 <span class="s">If there is a fill prefix, delete it from the beginning of this</span>
 <span class="s">line.</span>
 <span class="s">With prefix ARG, join the current line to the following line.</span>
@@ -166,7 +166,7 @@ on <a href="https://github.com/slotThe/delete-indentation-comments">Microsoft Gi
 <span class="s">ignored if prefix ARG is given.)</span>
 
 <span class="s">When joining lines, smartly delete comment beginnings, such that one</span>
-<span class="s">does not have to do this by oneself.&quot;</span>
+<span class="s">does not have to do this by oneself."</span>
 <span class="w">  </span><span class="p">(</span><span class="k">interactive</span>
 <span class="w">   </span><span class="p">(</span><span class="k">progn</span><span class="w"> </span><span class="p">(</span><span class="nf">barf-if-buffer-read-only</span><span class="p">)</span>
 <span class="w">          </span><span class="p">(</span><span class="nf">cons</span><span class="w"> </span><span class="nv">current-prefix-arg</span>
@@ -205,10 +205,10 @@ on <a href="https://github.com/slotThe/delete-indentation-comments">Microsoft Gi
 <span class="w">        </span><span class="p">(</span><span class="nv">delete-horizontal-space</span><span class="p">)</span>
 <span class="w">        </span><span class="c1">;; Delete the start of a comment once.</span>
 <span class="w">        </span><span class="p">(</span><span class="nb">when</span><span class="w"> </span><span class="p">(</span><span class="k">and</span><span class="w"> </span><span class="nv">prev-comment?</span><span class="w"> </span><span class="nv">prefix-start</span><span class="w"> </span><span class="p">(</span><span class="nf">looking-at</span><span class="w"> </span><span class="nv">prefix-start</span><span class="p">))</span>
-<span class="w">          </span><span class="p">(</span><span class="nf">replace-match</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="no">t</span><span class="w"> </span><span class="no">t</span><span class="p">)</span>
+<span class="w">          </span><span class="p">(</span><span class="nf">replace-match</span><span class="w"> </span><span class="s">""</span><span class="w"> </span><span class="no">t</span><span class="w"> </span><span class="no">t</span><span class="p">)</span>
 <span class="w">          </span><span class="c1">;; Look for continuations.</span>
 <span class="w">          </span><span class="p">(</span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="k">and</span><span class="w"> </span><span class="nv">prefix-cont</span><span class="w"> </span><span class="p">(</span><span class="nf">looking-at</span><span class="w"> </span><span class="nv">prefix-cont</span><span class="p">))</span>
-<span class="w">            </span><span class="p">(</span><span class="nf">replace-match</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="w"> </span><span class="no">t</span><span class="w"> </span><span class="no">t</span><span class="p">)))</span>
+<span class="w">            </span><span class="p">(</span><span class="nf">replace-match</span><span class="w"> </span><span class="s">""</span><span class="w"> </span><span class="no">t</span><span class="w"> </span><span class="no">t</span><span class="p">)))</span>
 <span class="w">        </span><span class="p">(</span><span class="nv">fixup-whitespace</span><span class="p">)))))</span>
 </pre></div>
 <p></p>

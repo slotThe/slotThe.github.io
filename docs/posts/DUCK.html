@@ -141,7 +141,7 @@ wanting a bit of fun and not knowing how to press the key!<span class="sidenote-
 My <a href="https://codeberg.org/slotThe/dotfiles/src/branch/main/xmonad/xmonad.hs">xmonad.hs</a>
 then just needs support for that keybinding
 
-<div class="highlight-haskell" style="padding-left: 1em;"><pre><span></span><span class="w">  </span><span class="p">(</span><span class="s">&quot;M-C-S-v 2&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">spawn</span><span class="w"> </span><span class="s">&quot;~/.scripts/duck.sh&quot;</span><span class="p">)</span>
+<div class="highlight-haskell" style="padding-left: 1em;"><pre><span></span><span class="w">  </span><span class="p">(</span><span class="s">"M-C-S-v 2"</span><span class="p">,</span><span class="w"> </span><span class="n">spawn</span><span class="w"> </span><span class="s">"~/.scripts/duck.sh"</span><span class="p">)</span>
 </pre></div>
 <p></p>
 and then the script does something like
@@ -150,7 +150,7 @@ and then the script does something like
 <span class="w">    </span>mpv<span class="w"> </span>--x11-name<span class="o">=</span>duckmpv<span class="w"> </span>~/duck/rick-roll.webm<span class="w"> </span><span class="p">&amp;</span>
 <span class="w">    </span><span class="nv">p</span><span class="o">=</span>/sys/devices/platform/tuxedo_keyboard/leds/white:kbd_backlight/brightness
 <span class="w">    </span><span class="k">for</span><span class="w"> </span>_<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">{</span><span class="m">0</span>..10<span class="o">}</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
-<span class="w">        </span><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">{</span><span class="m">1</span>..5<span class="o">}</span><span class="w"> </span><span class="o">{</span><span class="m">4</span>..0<span class="o">}</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$i</span><span class="s2">&quot;</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$p</span><span class="s2">&quot;</span><span class="p">;</span><span class="w"> </span>sleep<span class="w"> </span>.03s<span class="p">;</span><span class="w"> </span><span class="k">done</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span>i<span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">{</span><span class="m">1</span>..5<span class="o">}</span><span class="w"> </span><span class="o">{</span><span class="m">4</span>..0<span class="o">}</span><span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$i</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$p</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span>sleep<span class="w"> </span>.03s<span class="p">;</span><span class="w"> </span><span class="k">done</span>
 <span class="w">    </span><span class="k">done</span>
 <span class="k">fi</span>
 </pre></div>

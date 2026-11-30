@@ -97,7 +97,7 @@ and looks quite similar in action:
 <p></p>
 Another example,
 printing out the name of <code>rq</code>s direct and transitive dependencies.
-<div class="highlight-console" style="padding-left: 1em;"><pre><span></span><span class="gp">$ </span>cargo<span class="w"> </span>metadata<span class="w"> </span><span class="p">|</span><span class="w"> </span>rq<span class="w"> </span><span class="s1">'.packages | map .name | filter (!= &quot;rq&quot;)'</span>
+<div class="highlight-console" style="padding-left: 1em;"><pre><span></span><span class="gp">$ </span>cargo<span class="w"> </span>metadata<span class="w"> </span><span class="p">|</span><span class="w"> </span>rq<span class="w"> </span><span class="s1">'.packages | map .name | filter (!= "rq")'</span>
 <span class="go">[ahash, allocator-api2, anyhow, ariadne, cc, cfg-if, chumsky, hashbrown,</span>
 <span class="go">libc, once_cell, proc-macro2, psm, quote, stacker, syn, unicode-ident,</span>
 <span class="go">unicode-width, version_check, winapi, winapi-i686-pc-windows-gnu,</span>
@@ -144,7 +144,7 @@ and can take multiple arguments:
 # `get` gets the i'th index or key from a collection.
 λ&gt; get 1 [0, 2, 3, 4]
 2
-λ&gt; get &quot;name&quot; { name: &quot;Name&quot; }
+λ&gt; get "name" { name: "Name" }
 Name
 </pre></div>
 <p></p>
@@ -155,8 +155,8 @@ Additionally, <code>|</code> designates covariant function composition.<!--
 to mirror how shells use pipes.<span class="sidenote-close">]]</span></div><!--
 -->
 
-<div class="highlight-text" style="padding-left: 1em;"><pre><span></span>λ&gt; (filter (get &quot;age&quot; | (&gt;= 42)) | map (\x -&gt; { x.name: x.age })) \
-     [{&quot;name&quot;: &quot;John Doe&quot;, &quot;age&quot;: 43, &quot;phone&quot;: &quot;+44 1234567&quot;},{&quot;name&quot;:&quot;Alice&quot;},{&quot;name&quot;:&quot;Bob&quot;, &quot;age&quot;:42}]
+<div class="highlight-text" style="padding-left: 1em;"><pre><span></span>λ&gt; (filter (get "age" | (&gt;= 42)) | map (\x -&gt; { x.name: x.age })) \
+     [{"name": "John Doe", "age": 43, "phone": "+44 1234567"},{"name":"Alice"},{"name":"Bob", "age":42}]
 [{John Doe: 43}, {Bob: 42}]
 </pre></div>
 <h3 id="type-system">Type system<a href="#type-system" class="floatleft sec-link">§</a></h3>
@@ -197,7 +197,7 @@ Num
 λ&gt; :t id 1 :: JSON
 JSON
 
-λ&gt; :t &quot;a&quot; :: Num
+λ&gt; :t "a" :: Num
 JSON is not a subtype of Num
 </pre></div>
 <p></p>
@@ -231,12 +231,12 @@ I ran <code>cargo metadata</code> on the
 which produces ~1mb of <span class="small-caps">json</span>.
 On that data, <code>jq</code> takes 144ms and <code>rq</code> needs around 186ms.
 
-<div class="highlight-console" style="padding-left: 1em;"><pre><span></span><span class="gp">$ </span>hyperfine<span class="w"> </span><span class="s2">&quot;cargo metadata --format-version=1 | jq '.packages | map (.name)'&quot;</span>
+<div class="highlight-console" style="padding-left: 1em;"><pre><span></span><span class="gp">$ </span>hyperfine<span class="w"> </span><span class="s2">"cargo metadata --format-version=1 | jq '.packages | map (.name)'"</span>
 <span class="go">Benchmark 1: cargo metadata --format-version=1 | jq '.packages | map (.name)'</span>
 <span class="go">  Time (mean ± σ):     144.0 ms ±   3.6 ms    [User: 112.3 ms, System: 36.2 ms]</span>
 <span class="go">  Range (min … max):   136.5 ms … 149.5 ms    19 runs</span>
 
-<span class="gp">$ </span>hyperfine<span class="w"> </span><span class="s2">&quot;cargo metadata --format-version=1 | rq '.packages | map .name'&quot;</span>
+<span class="gp">$ </span>hyperfine<span class="w"> </span><span class="s2">"cargo metadata --format-version=1 | rq '.packages | map .name'"</span>
 <span class="go">Benchmark 1: cargo metadata --format-version=1 | rq '.packages | map .name'</span>
 <span class="go">  Time (mean ± σ):     185.7 ms ±   4.0 ms    [User: 139.2 ms, System: 46.6 ms]</span>
 <span class="go">  Range (min … max):   178.6 ms … 194.8 ms    16 runs</span>

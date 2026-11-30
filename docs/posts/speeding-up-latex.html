@@ -222,15 +222,15 @@ like so:<!--
 <div class="highlight-tex" style="padding-left: 1em;"><pre><span></span><span class="k">\begin</span><span class="nb">{</span>mytikzcd<span class="nb">}</span>[ampersand replacement=<span class="k">\&amp;</span>]
   <span class="nb">{</span>T<span class="nb">^</span>3<span class="nb">}</span> <span class="k">\&amp;</span> <span class="nb">{</span>T<span class="nb">^</span>2<span class="nb">}</span> <span class="k">\&amp;</span> <span class="nb">{</span>T<span class="nb">^</span>2<span class="nb">}</span> <span class="k">\&amp;</span> T <span class="k">\&amp;</span> T <span class="k">\\</span>
   <span class="nb">{</span>T<span class="nb">^</span>2<span class="nb">}</span> <span class="k">\&amp;</span> T <span class="k">\&amp;\&amp;</span> T
-  <span class="k">\arrow</span><span class="na">[&quot;T\mu&quot;, Rightarrow, from=1-1, to=1-2]</span>
-  <span class="k">\arrow</span><span class="na">[&quot;\mu&quot;, Rightarrow, from=1-2, to=2-2]</span>
-  <span class="k">\arrow</span><span class="na">[&quot;{\mu T}&quot;', Rightarrow, from=1-1, to=2-1]</span>
-  <span class="k">\arrow</span><span class="na">[&quot;\mu&quot;', Rightarrow, from=2-1, to=2-2]</span>
+  <span class="k">\arrow</span><span class="na">["T\mu", Rightarrow, from=1-1, to=1-2]</span>
+  <span class="k">\arrow</span><span class="na">["\mu", Rightarrow, from=1-2, to=2-2]</span>
+  <span class="k">\arrow</span><span class="na">["{\mu T}"', Rightarrow, from=1-1, to=2-1]</span>
+  <span class="k">\arrow</span><span class="na">["\mu"', Rightarrow, from=2-1, to=2-2]</span>
   <span class="k">\arrow</span><span class="na">[Rightarrow, no head, from=1-4, to=2-4]</span>
-  <span class="k">\arrow</span><span class="na">[&quot;{\eta T}&quot;', Rightarrow, from=1-4, to=1-3]</span>
-  <span class="k">\arrow</span><span class="na">[&quot;\mu&quot;', Rightarrow, from=1-3, to=2-4]</span>
-  <span class="k">\arrow</span><span class="na">[&quot;{T \eta}&quot;, Rightarrow, from=1-4, to=1-5]</span>
-  <span class="k">\arrow</span><span class="na">[&quot;\mu&quot;, Rightarrow, from=1-5, to=2-4]</span>
+  <span class="k">\arrow</span><span class="na">["{\eta T}"', Rightarrow, from=1-4, to=1-3]</span>
+  <span class="k">\arrow</span><span class="na">["\mu"', Rightarrow, from=1-3, to=2-4]</span>
+  <span class="k">\arrow</span><span class="na">["{T \eta}", Rightarrow, from=1-4, to=1-5]</span>
+  <span class="k">\arrow</span><span class="na">["\mu", Rightarrow, from=1-5, to=2-4]</span>
 <span class="k">\end</span><span class="nb">{</span>mytikzcd<span class="nb">}</span>
 </pre></div>
 <p></p>
@@ -324,7 +324,7 @@ We can partition our preamble into a “static” and a “dynamic” part by cr
 <p></p>
 This can be compiled into a “format file” with
 
-<div class="highlight-console" style="padding-left: 1em;"><pre><span></span><span class="gp">$ </span>pdflatex<span class="w"> </span>-ini<span class="w"> </span>-jobname<span class="o">=</span><span class="s2">&quot;prec&quot;</span><span class="w"> </span><span class="s2">&quot;&amp;pdflatex prec.tex\dump&quot;</span>
+<div class="highlight-console" style="padding-left: 1em;"><pre><span></span><span class="gp">$ </span>pdflatex<span class="w"> </span>-ini<span class="w"> </span>-jobname<span class="o">=</span><span class="s2">"prec"</span><span class="w"> </span><span class="s2">"&amp;pdflatex prec.tex\dump"</span>
 </pre></div>
 <p></p>
 Now we just need to tell our main <span class="nowrap">file—</span><code>main.tex</code> in my <span class="nowrap">case—</span>to use <code>prec.fmt</code>.
@@ -348,7 +348,7 @@ on TeX.stackexchange for figuring all that out so I didn’t have to.<span class
 <div class="highlight-tex" style="padding-left: 1em;"><pre><span></span><span class="c">%&amp;prec</span>
 <span class="k">\tikzexternalize</span>[
   prefix=figures-ext/,
-  system call=<span class="nb">{</span>pdflatex -fmt=prec.fmt <span class="k">\tikzexternalcheckshellescape</span> -halt-on-error -interaction=batchmode -jobname &quot;<span class="k">\image</span>&quot; &quot;<span class="k">\texsource</span>&quot;<span class="nb">}</span>
+  system call=<span class="nb">{</span>pdflatex -fmt=prec.fmt <span class="k">\tikzexternalcheckshellescape</span> -halt-on-error -interaction=batchmode -jobname "<span class="k">\image</span>" "<span class="k">\texsource</span>"<span class="nb">}</span>
 ]
 </pre></div>
 <p></p>
@@ -370,7 +370,7 @@ Packaging all of this up in a Makefile, we could naively write something like
 
 <span class="nv">COMPILE_FLAGS</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span>-shell-escape<span class="w"> </span>-file-line-error<span class="w"> </span>-synctex<span class="o">=</span><span class="m">1</span>
 <span class="nf">build</span><span class="o">:</span>
-<span class="w">	</span>pdflatex<span class="w"> </span>-ini<span class="w"> </span><span class="k">$(</span>COMPILE_FLAGS<span class="k">)</span><span class="w"> </span>-jobname<span class="o">=</span><span class="s2">&quot;prec&quot;</span><span class="w"> </span><span class="s2">&quot;&amp;pdflatex prec.tex\dump&quot;</span>
+<span class="w">	</span>pdflatex<span class="w"> </span>-ini<span class="w"> </span><span class="k">$(</span>COMPILE_FLAGS<span class="k">)</span><span class="w"> </span>-jobname<span class="o">=</span><span class="s2">"prec"</span><span class="w"> </span><span class="s2">"&amp;pdflatex prec.tex\dump"</span>
 <span class="w">	</span>pdflatex<span class="w"> </span><span class="k">$(</span>COMPILE_FLAGS<span class="k">)</span><span class="w"> </span>-fmt<span class="o">=</span>prec.fmt<span class="w"> </span>main
 <span class="w">	</span>bibtex<span class="w"> </span>main
 <span class="w">	</span>pdflatex<span class="w"> </span><span class="k">$(</span>COMPILE_FLAGS<span class="k">)</span><span class="w"> </span>-fmt<span class="o">=</span>prec.fmt<span class="w"> </span>main
@@ -379,7 +379,7 @@ Packaging all of this up in a Makefile, we could naively write something like
 <p></p>
 and in Emacs one can simply set
 
-<div class="highlight-text" style="padding-left: 1em;"><pre><span></span>TeX-command-extra-options: &quot;-shell-escape -fmt=prec.fmt -file-line-error -synctex=1&quot;
+<div class="highlight-text" style="padding-left: 1em;"><pre><span></span>TeX-command-extra-options: "-shell-escape -fmt=prec.fmt -file-line-error -synctex=1"
 </pre></div>
 <p></p>
 as a local variable,
@@ -443,7 +443,7 @@ With the Makefile
 <span class="w">	</span>pdflatex<span class="w"> </span><span class="k">$(</span>COMPILE_FLAGS<span class="k">)</span><span class="w"> </span>-synctex<span class="o">=</span><span class="m">1</span><span class="w"> </span>main
 
 <span class="nf">prec.fmt</span><span class="o">:</span><span class="w"> </span><span class="n">prec</span>.<span class="n">tex</span> <span class="n">styles</span>
-<span class="w">	</span>pdflatex<span class="w"> </span>-ini<span class="w"> </span>-file-line-error<span class="w"> </span>-jobname<span class="o">=</span><span class="s2">&quot;prec&quot;</span><span class="w"> </span><span class="s2">&quot;&amp;pdflatex prec.tex\dump&quot;</span>
+<span class="w">	</span>pdflatex<span class="w"> </span>-ini<span class="w"> </span>-file-line-error<span class="w"> </span>-jobname<span class="o">=</span><span class="s2">"prec"</span><span class="w"> </span><span class="s2">"&amp;pdflatex prec.tex\dump"</span>
 
 <span class="nf">clean</span><span class="o">:</span>
 <span class="w">	</span>…

@@ -129,7 +129,7 @@ The type signature is so long that the server breaks it into several lines.
 Lsp-mode uses <code>lsp-clients-extract-signature-on-hover</code> to extract a signature on <span class="nowrap">hover—</span>by default, it looks like this:
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nv">cl-defgeneric</span><span class="w"> </span><span class="nv">lsp-clients-extract-signature-on-hover</span><span class="w"> </span><span class="p">(</span><span class="nv">contents</span><span class="w"> </span><span class="nv">_server-id</span><span class="p">)</span>
-<span class="w">  </span><span class="s">&quot;Extract a representative line from CONTENTS, to show in the echo area.&quot;</span>
+<span class="w">  </span><span class="s">"Extract a representative line from CONTENTS, to show in the echo area."</span>
 <span class="w">  </span><span class="p">(</span><span class="nf">car</span><span class="w"> </span><span class="p">(</span><span class="nv">s-lines</span><span class="w"> </span><span class="p">(</span><span class="nv">s-trim</span><span class="w"> </span><span class="p">(</span><span class="nv">lsp--render-element</span><span class="w"> </span><span class="nv">contents</span><span class="p">)))))</span>
 </pre></div>
 <p></p>
@@ -148,9 +148,9 @@ see the docstring.<span class="sidenote-close">]]</span></div><!--
 -->
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">slot/lsp-get-type-signature</span><span class="w"> </span><span class="p">(</span><span class="nv">lang</span><span class="w"> </span><span class="nv">str</span><span class="p">)</span>
-<span class="w">  </span><span class="s">&quot;Get LANGs type signature in STR.</span>
-<span class="s">Original implementation from https://github.com/emacs-lsp/lsp-mode/pull/1740.&quot;</span>
-<span class="w">  </span><span class="p">(</span><span class="k">let*</span><span class="w"> </span><span class="p">((</span><span class="nv">start</span><span class="w"> </span><span class="p">(</span><span class="nf">concat</span><span class="w"> </span><span class="s">&quot;```&quot;</span><span class="w"> </span><span class="nv">lang</span><span class="p">))</span>
+<span class="w">  </span><span class="s">"Get LANGs type signature in STR.</span>
+<span class="s">Original implementation from https://github.com/emacs-lsp/lsp-mode/pull/1740."</span>
+<span class="w">  </span><span class="p">(</span><span class="k">let*</span><span class="w"> </span><span class="p">((</span><span class="nv">start</span><span class="w"> </span><span class="p">(</span><span class="nf">concat</span><span class="w"> </span><span class="s">"```"</span><span class="w"> </span><span class="nv">lang</span><span class="p">))</span>
 <span class="w">         </span><span class="p">(</span><span class="nv">groups</span><span class="w"> </span><span class="p">(</span><span class="nv">--filter</span><span class="w"> </span><span class="p">(</span><span class="nv">s-equals?</span><span class="w"> </span><span class="nv">start</span><span class="w"> </span><span class="p">(</span><span class="nf">car</span><span class="w"> </span><span class="nv">it</span><span class="p">))</span>
 <span class="w">                           </span><span class="p">(</span><span class="nv">-partition-by</span><span class="w"> </span><span class="nf">#'</span><span class="nv">s-blank?</span><span class="w"> </span><span class="p">(</span><span class="nv">s-lines</span><span class="w"> </span><span class="p">(</span><span class="nv">s-trim</span><span class="w"> </span><span class="nv">str</span><span class="p">)))))</span>
 <span class="w">         </span><span class="p">(</span><span class="nv">name-at-point</span><span class="w"> </span><span class="p">(</span><span class="nf">symbol-name</span><span class="w"> </span><span class="p">(</span><span class="nv">symbol-at-point</span><span class="p">)))</span>
@@ -161,15 +161,15 @@ see the docstring.<span class="sidenote-close">]]</span></div><!--
 <span class="w">         </span><span class="p">(</span><span class="nv">-drop</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w">                    </span><span class="c1">; ``` LANG</span>
 <span class="w">         </span><span class="p">(</span><span class="nv">-drop-last</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w">               </span><span class="c1">; ```</span>
 <span class="w">         </span><span class="p">(</span><span class="nv">-map</span><span class="w"> </span><span class="nf">#'</span><span class="nv">s-trim</span><span class="p">)</span>
-<span class="w">         </span><span class="p">(</span><span class="nv">s-join</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="p">))))</span>
+<span class="w">         </span><span class="p">(</span><span class="nv">s-join</span><span class="w"> </span><span class="s">" "</span><span class="p">))))</span>
 </pre></div>
 <p></p>
 We can now override the method with our own implementation:
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nv">cl-defmethod</span><span class="w"> </span><span class="nv">lsp-clients-extract-signature-on-hover</span>
 <span class="w">  </span><span class="p">(</span><span class="nv">contents</span><span class="w"> </span><span class="p">(</span><span class="nv">_server-id</span><span class="w"> </span><span class="p">(</span><span class="nf">eql</span><span class="w"> </span><span class="nv">lsp-haskell</span><span class="p">)))</span><span class="w"> </span><span class="c1">; Only for Haskell.</span>
-<span class="w">  </span><span class="s">&quot;Display the type signature of the function at point.&quot;</span>
-<span class="w">  </span><span class="p">(</span><span class="nv">slot/lsp-get-type-signature</span><span class="w"> </span><span class="s">&quot;haskell&quot;</span><span class="w"> </span><span class="p">(</span><span class="nf">plist-get</span><span class="w"> </span><span class="nv">contents</span><span class="w"> </span><span class="nb">:value</span><span class="p">)))</span>
+<span class="w">  </span><span class="s">"Display the type signature of the function at point."</span>
+<span class="w">  </span><span class="p">(</span><span class="nv">slot/lsp-get-type-signature</span><span class="w"> </span><span class="s">"haskell"</span><span class="w"> </span><span class="p">(</span><span class="nf">plist-get</span><span class="w"> </span><span class="nv">contents</span><span class="w"> </span><span class="nb">:value</span><span class="p">)))</span>
 </pre></div>
 <p></p>
 This already looks <em>fine</em>, but something is still amiss.
@@ -184,7 +184,7 @@ and grab the propertised string from that.
 The only thing to take care of is that we dont want to run <code>lsp-mode</code> and friends <em>again</em> in the temporary buffer.
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">slot/syntax-highlight-string</span><span class="w"> </span><span class="p">(</span><span class="nv">str</span><span class="w"> </span><span class="nv">mode</span><span class="p">)</span>
-<span class="w">  </span><span class="s">&quot;Syntax highlight STR in MODE.&quot;</span>
+<span class="w">  </span><span class="s">"Syntax highlight STR in MODE."</span>
 <span class="w">  </span><span class="p">(</span><span class="nb">with-temp-buffer</span>
 <span class="w">    </span><span class="p">(</span><span class="nf">insert</span><span class="w"> </span><span class="nv">str</span><span class="p">)</span>
 <span class="w">    </span><span class="c1">;; We definitely don't want to call certain modes, so delay the mode's</span>
@@ -218,9 +218,9 @@ If you don’t have the <code>lsp-use-plists</code> variable set<!--
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="c1">;; Fixes https://github.com/emacs-lsp/lsp-haskell/issues/151</span>
 <span class="p">(</span><span class="nv">cl-defmethod</span><span class="w"> </span><span class="nv">lsp-clients-extract-signature-on-hover</span>
 <span class="w">  </span><span class="p">(</span><span class="nv">contents</span><span class="w"> </span><span class="p">(</span><span class="nv">_server-id</span><span class="w"> </span><span class="p">(</span><span class="nf">eql</span><span class="w"> </span><span class="nv">lsp-haskell</span><span class="p">)))</span>
-<span class="w">  </span><span class="s">&quot;Display the type signature of the function at point.&quot;</span>
+<span class="w">  </span><span class="s">"Display the type signature of the function at point."</span>
 <span class="w">  </span><span class="p">(</span><span class="nv">slot/syntax-highlight-string</span>
-<span class="w">   </span><span class="p">(</span><span class="nv">slot/lsp-get-type-signature</span><span class="w"> </span><span class="s">&quot;haskell&quot;</span><span class="w"> </span><span class="p">(</span><span class="nf">plist-get</span><span class="w"> </span><span class="nv">contents</span><span class="w"> </span><span class="nb">:value</span><span class="p">))</span>
+<span class="w">   </span><span class="p">(</span><span class="nv">slot/lsp-get-type-signature</span><span class="w"> </span><span class="s">"haskell"</span><span class="w"> </span><span class="p">(</span><span class="nf">plist-get</span><span class="w"> </span><span class="nv">contents</span><span class="w"> </span><span class="nb">:value</span><span class="p">))</span>
 <span class="w">   </span><span class="ss">'haskell-mode</span><span class="p">))</span>
 </pre></div>
 <p></p>
@@ -251,9 +251,9 @@ Writing
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nv">cl-defmethod</span><span class="w"> </span><span class="nv">lsp-clients-extract-signature-on-hover</span>
 <span class="w">  </span><span class="p">(</span><span class="nv">contents</span><span class="w"> </span><span class="p">(</span><span class="nv">_server-id</span><span class="w"> </span><span class="p">(</span><span class="nf">eql</span><span class="w"> </span><span class="nv">rust-analyzer</span><span class="p">)))</span><span class="w"> </span><span class="c1">; Only for Rust.</span>
-<span class="w">  </span><span class="s">&quot;Display the type signature of the function at point.&quot;</span>
+<span class="w">  </span><span class="s">"Display the type signature of the function at point."</span>
 <span class="w">  </span><span class="p">(</span><span class="nv">slot/syntax-highlight-string</span>
-<span class="w">   </span><span class="p">(</span><span class="nv">slot/lsp-get-type-signature</span><span class="w"> </span><span class="s">&quot;rust&quot;</span><span class="w"> </span><span class="p">(</span><span class="nf">plist-get</span><span class="w"> </span><span class="nv">contents</span><span class="w"> </span><span class="nb">:value</span><span class="p">))</span>
+<span class="w">   </span><span class="p">(</span><span class="nv">slot/lsp-get-type-signature</span><span class="w"> </span><span class="s">"rust"</span><span class="w"> </span><span class="p">(</span><span class="nf">plist-get</span><span class="w"> </span><span class="nv">contents</span><span class="w"> </span><span class="nb">:value</span><span class="p">))</span>
 <span class="w">   </span><span class="ss">'rustic-mode</span><span class="p">))</span>
 </pre></div>
 <p></p>
@@ -288,11 +288,11 @@ When defining the overrides for <code>lsp-clients-extract-signature-on-hover</co
 whereas now we want to create a request for the thing at point.
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">slot/lsp-get-type-signature-at-point</span><span class="w"> </span><span class="p">(</span><span class="kp">&amp;optional</span><span class="w"> </span><span class="nv">lang</span><span class="p">)</span>
-<span class="w">  </span><span class="s">&quot;Get LANGs type signature at point.</span>
-<span class="s">LANG is not given, get it from </span><span class="ss">`lsp--buffer-language'</span><span class="s">.&quot;</span>
+<span class="w">  </span><span class="s">"Get LANGs type signature at point.</span>
+<span class="s">LANG is not given, get it from </span><span class="ss">`lsp--buffer-language'</span><span class="s">."</span>
 <span class="w">  </span><span class="p">(</span><span class="k">interactive</span><span class="p">)</span>
 <span class="w">  </span><span class="p">(</span><span class="nv">-some-&gt;&gt;</span><span class="w"> </span><span class="p">(</span><span class="nv">lsp--text-document-position-params</span><span class="p">)</span>
-<span class="w">    </span><span class="p">(</span><span class="nv">lsp--make-request</span><span class="w"> </span><span class="s">&quot;textDocument/hover&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">(</span><span class="nv">lsp--make-request</span><span class="w"> </span><span class="s">"textDocument/hover"</span><span class="p">)</span>
 <span class="w">    </span><span class="nv">lsp--send-request</span>
 <span class="w">    </span><span class="nv">lsp:hover-contents</span>
 <span class="w">    </span><span class="p">(</span><span class="nf">funcall</span><span class="w"> </span><span class="p">(</span><span class="nv">-flip</span><span class="w"> </span><span class="nf">#'plist-get</span><span class="p">)</span><span class="w"> </span><span class="nb">:value</span><span class="p">)</span>
@@ -305,10 +305,10 @@ all that’s left is to insert it into the buffer.<!--
 this also enables for a quick definition of “show the type signature of the thing at point”:
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">slot/lsp-show-type-signature</span><span class="w"> </span><span class="p">()</span>
-<span class="w">  </span><span class="s">&quot;Show the type signature for the thing at</span>
+<span class="w">  </span><span class="s">"Show the type signature for the thing at</span>
 <span class="s">point.  This is essentially what</span>
 <span class="ss">`lsp-clients-extract-signature-on-hover'</span>
-<span class="s">does, just as an extra function.&quot;</span>
+<span class="s">does, just as an extra function."</span>
 <span class="w">  </span><span class="p">(</span><span class="k">interactive</span><span class="p">)</span>
 <span class="w">  </span><span class="p">(</span><span class="nf">message</span>
 <span class="w">   </span><span class="p">(</span><span class="nv">slot/syntax-highlight-string</span>
@@ -320,13 +320,13 @@ This can, again, be bound to a key for convenient access.<span class="sidenote-c
 -->
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">slot/lsp-haskell-type-signature</span><span class="w"> </span><span class="p">()</span>
-<span class="w">  </span><span class="s">&quot;Add a type signature for the thing at point.</span>
+<span class="w">  </span><span class="s">"Add a type signature for the thing at point.</span>
 <span class="s">This is very convenient, for example, when dealing with local</span>
 <span class="s">functions, since those—as opposed to top-level expressions—don't</span>
-<span class="s">have a code lens for \&quot;add type signature here\&quot; associated with</span>
-<span class="s">them.&quot;</span>
+<span class="s">have a code lens for \"add type signature here\" associated with</span>
+<span class="s">them."</span>
 <span class="w">  </span><span class="p">(</span><span class="k">interactive</span><span class="p">)</span>
-<span class="w">  </span><span class="p">(</span><span class="k">let*</span><span class="w"> </span><span class="p">((</span><span class="nv">value</span><span class="w"> </span><span class="p">(</span><span class="nv">slot/lsp-get-type-signature-at-point</span><span class="w"> </span><span class="s">&quot;haskell&quot;</span><span class="p">)))</span>
+<span class="w">  </span><span class="p">(</span><span class="k">let*</span><span class="w"> </span><span class="p">((</span><span class="nv">value</span><span class="w"> </span><span class="p">(</span><span class="nv">slot/lsp-get-type-signature-at-point</span><span class="w"> </span><span class="s">"haskell"</span><span class="p">)))</span>
 <span class="w">    </span><span class="p">(</span><span class="nv">slot/back-to-indentation</span><span class="p">)</span>
 <span class="w">    </span><span class="p">(</span><span class="nf">insert</span><span class="w"> </span><span class="nv">value</span><span class="p">)</span>
 <span class="w">    </span><span class="p">(</span><span class="nv">haskell-indentation-newline-and-indent</span><span class="p">)))</span>

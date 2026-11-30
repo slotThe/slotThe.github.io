@@ -120,11 +120,11 @@ An implementation in elisp might look like the following:
 <span class="w">                 </span><span class="p">(</span><span class="nf">apply</span><span class="w"> </span><span class="nf">#'unibyte-string</span><span class="w"> </span><span class="p">(</span><span class="nf">nreverse</span><span class="w"> </span><span class="nv">output</span><span class="p">))</span>
 <span class="w">                 </span><span class="ss">'utf-8-unix</span>
 <span class="w">                 </span><span class="no">t</span><span class="p">))))</span>
-<span class="w">    </span><span class="p">(</span><span class="k">let</span><span class="w"> </span><span class="p">((</span><span class="nv">hist-file</span><span class="w"> </span><span class="s">&quot;~/.config/zsh/zsh_history&quot;</span><span class="p">))</span>
+<span class="w">    </span><span class="p">(</span><span class="k">let</span><span class="w"> </span><span class="p">((</span><span class="nv">hist-file</span><span class="w"> </span><span class="s">"~/.config/zsh/zsh_history"</span><span class="p">))</span>
 <span class="w">      </span><span class="p">(</span><span class="nb">with-temp-buffer</span>
 <span class="w">        </span><span class="p">(</span><span class="nf">insert</span><span class="w"> </span><span class="p">(</span><span class="nf">mapconcat</span><span class="w"> </span><span class="p">(</span><span class="nv">-compose</span><span class="w"> </span><span class="nf">#'</span><span class="nv">unmetafy</span><span class="w"> </span><span class="nf">#'</span><span class="nv">string-to-list</span><span class="p">)</span>
 <span class="w">                           </span><span class="p">(</span><span class="nv">s-lines</span><span class="w"> </span><span class="p">(</span><span class="nv">f-read-bytes</span><span class="w"> </span><span class="nv">hist-file</span><span class="p">))</span>
-<span class="w">                           </span><span class="s">&quot;\n&quot;</span><span class="p">))</span>
+<span class="w">                           </span><span class="s">"\n"</span><span class="p">))</span>
 <span class="w">        </span><span class="p">(</span><span class="nv">write-file</span><span class="w"> </span><span class="nv">hist-file</span><span class="p">)))))</span>
 </pre></div>
 <p></p>
@@ -132,8 +132,8 @@ This can be conveniently integrated into an <code>eshell/exit</code>-like functi
 such as
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">slot/eshell-exit</span><span class="w"> </span><span class="p">(</span><span class="kp">&amp;optional</span><span class="w"> </span><span class="nv">arg</span><span class="p">)</span>
-<span class="w">  </span><span class="s">&quot;Exit eshell and kill the current frame.&quot;</span>
-<span class="w">  </span><span class="p">(</span><span class="k">interactive</span><span class="w"> </span><span class="s">&quot;P&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="s">"Exit eshell and kill the current frame."</span>
+<span class="w">  </span><span class="p">(</span><span class="k">interactive</span><span class="w"> </span><span class="s">"P"</span><span class="p">)</span>
 <span class="w">  </span><span class="p">(</span><span class="nv">slot/unmetafy</span><span class="p">)</span>
 <span class="w">  </span><span class="p">(</span><span class="nv">eshell-write-history</span><span class="p">)</span>
 <span class="w">  </span><span class="p">(</span><span class="nv">save-buffers-kill-terminal</span><span class="p">))</span>
@@ -148,7 +148,7 @@ and doing so at the start solves <code>esh-autosuggest</code> et al producing ga
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">use-package</span><span class="w"> </span><span class="nv">eshell</span>
 <span class="w">  </span><span class="nb">:hook</span><span class="w"> </span><span class="p">(</span><span class="nv">eshell-hist-load</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">slot/unmetafy</span><span class="p">)</span>
 <span class="w">  </span><span class="nb">:bind</span><span class="w"> </span><span class="p">(</span><span class="nb">:map</span><span class="w"> </span><span class="nv">eshell-mode-map</span>
-<span class="w">              </span><span class="p">(</span><span class="s">&quot;C-x C-c&quot;</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">slot/eshell-exit</span><span class="p">)))</span>
+<span class="w">              </span><span class="p">(</span><span class="s">"C-x C-c"</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">slot/eshell-exit</span><span class="p">)))</span>
 </pre></div>
 <!-- Body is included in the above file -->
     </section>

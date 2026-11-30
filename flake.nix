@@ -50,7 +50,7 @@
           katex
           nodejs
           # Directly rendering TikZ pictures into SVGs
-          (texlive.combine {inherit (texlive) scheme-basic amsmath preview pgf pgfplots tikz-cd amsfonts metafont rsfs jknapltx mathtools;})
+          (texliveBasic.withPackages (p: with p; [ scheme-basic amsmath preview pgf pgfplots tikz-cd amsfonts metafont rsfs jknapltx mathtools ]))
           poppler-utils
           rubber
         ];

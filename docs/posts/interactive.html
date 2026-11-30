@@ -136,7 +136,7 @@ can share state, pipe their output into other blocks, be exported with
 or without their results, and so on. For this application, we’re mostly
 going to focus on basic evaluation, as well as exporting. For example,
 <div class="highlight-org" style="padding-left: 1em;"><pre><span></span><span class="ow">#+BEGIN_SRC python :results output</span>
-  print(&quot;beep boop&quot;)
+  print("beep boop")
 <span class="ow">#+END_SRC</span>
 </pre></div>
 <p></p>
@@ -171,17 +171,17 @@ interactive experience. Basically, I want to simulate a <span class="small-caps"
 say, the input is indented by a certain number of spaces, and the output
 is flush to the left:
 
-<div class="highlight-bqn" style="padding-left: 1em;"><pre><span></span><span class="w">   </span><span class="nv">i</span><span class="kd">←</span><span class="s2">&quot;10+((5+42)+8)×(3-(24+5))&quot;</span>
-<span class="s2">&quot;10+((5+42)+8)×(3-(24+5))&quot;</span>
+<div class="highlight-bqn" style="padding-left: 1em;"><pre><span></span><span class="w">   </span><span class="nv">i</span><span class="kd">←</span><span class="s2">"10+((5+42)+8)×(3-(24+5))"</span>
+<span class="s2">"10+((5+42)+8)×(3-(24+5))"</span>
 <span class="w">   </span><span class="sr">(</span><span class="m">¯1</span><span class="o">+</span><span class="nv">d</span><span class="o">×+</span><span class="na">`</span><span class="o">»</span><span class="py">⊸</span><span class="o">&lt;</span><span class="nv">d</span><span class="kd">←</span><span class="nv">i</span><span class="o">∊</span><span class="s1">'0'</span><span class="o">+↕</span><span class="m">10</span><span class="sr">)</span><span class="o">⊔</span><span class="nv">i</span>
-<span class="p">⟨</span><span class="w"> </span><span class="s2">&quot;10&quot;</span><span class="w"> </span><span class="s2">&quot;5&quot;</span><span class="w"> </span><span class="s2">&quot;42&quot;</span><span class="w"> </span><span class="s2">&quot;8&quot;</span><span class="w"> </span><span class="s2">&quot;3&quot;</span><span class="w"> </span><span class="s2">&quot;24&quot;</span><span class="w"> </span><span class="s2">&quot;5&quot;</span><span class="w"> </span><span class="p">⟩</span>
+<span class="p">⟨</span><span class="w"> </span><span class="s2">"10"</span><span class="w"> </span><span class="s2">"5"</span><span class="w"> </span><span class="s2">"42"</span><span class="w"> </span><span class="s2">"8"</span><span class="w"> </span><span class="s2">"3"</span><span class="w"> </span><span class="s2">"24"</span><span class="w"> </span><span class="s2">"5"</span><span class="w"> </span><span class="p">⟩</span>
 </pre></div>
 <p></p>
 This more or less just uses building blocks that are already present in
 Org mode and rearranges them: the Org block looks like
 
 <div class="highlight-org" style="padding-left: 1em;"><pre><span></span><span class="ow">#+BEGIN_SRC bqn :results repl :exports results :wrap SRC bqn</span>
-  i←&quot;10+((5+42)+8)×(3-(24+5))&quot;
+  i←"10+((5+42)+8)×(3-(24+5))"
   (10⊸×⊸+˜´·⌽-⟜'0')¨(¯1+d×+`»⊸&lt;d←i∊'0'+↕10)⊔i
 <span class="ow">#+END_SRC</span>
 </pre></div>
@@ -194,24 +194,24 @@ ordinary <code>bqn-mode</code> already integrates with <code>comint</code>, so o
 reuse the respective function for this application.
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">org-babel-bqn--execute-repl</span><span class="w"> </span><span class="p">(</span><span class="nv">body</span><span class="p">)</span>
-<span class="w">  </span><span class="s">&quot;Execute BODY line-by-line, returning input/output pairs.&quot;</span>
-<span class="w">  </span><span class="p">(</span><span class="k">let</span><span class="w"> </span><span class="p">((</span><span class="nv">lines</span><span class="w"> </span><span class="p">(</span><span class="nv">split-string</span><span class="w"> </span><span class="nv">body</span><span class="w"> </span><span class="s">&quot;\n&quot;</span><span class="w"> </span><span class="no">t</span><span class="w"> </span><span class="s">&quot;[ \t]+&quot;</span><span class="p">)))</span><span class="w"> </span><span class="c1">; trim whitespace, drop empty</span>
+<span class="w">  </span><span class="s">"Execute BODY line-by-line, returning input/output pairs."</span>
+<span class="w">  </span><span class="p">(</span><span class="k">let</span><span class="w"> </span><span class="p">((</span><span class="nv">lines</span><span class="w"> </span><span class="p">(</span><span class="nv">split-string</span><span class="w"> </span><span class="nv">body</span><span class="w"> </span><span class="s">"\n"</span><span class="w"> </span><span class="no">t</span><span class="w"> </span><span class="s">"[ \t]+"</span><span class="p">)))</span><span class="w"> </span><span class="c1">; trim whitespace, drop empty</span>
 <span class="w">    </span><span class="p">(</span><span class="nf">mapconcat</span>
 <span class="w">     </span><span class="p">(</span><span class="nb">lambda</span><span class="w"> </span><span class="p">(</span><span class="nv">line</span><span class="p">)</span>
-<span class="w">       </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">&quot;   %s\n%s&quot;</span><span class="w"> </span><span class="nv">line</span><span class="w"> </span><span class="p">(</span><span class="nv">bqn-comint-evaluate-command</span><span class="w"> </span><span class="nv">line</span><span class="p">)))</span>
+<span class="w">       </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">"   %s\n%s"</span><span class="w"> </span><span class="nv">line</span><span class="w"> </span><span class="p">(</span><span class="nv">bqn-comint-evaluate-command</span><span class="w"> </span><span class="nv">line</span><span class="p">)))</span>
 <span class="w">     </span><span class="nv">lines</span>
-<span class="w">     </span><span class="s">&quot;\n&quot;</span><span class="p">)))</span>
+<span class="w">     </span><span class="s">"\n"</span><span class="p">)))</span>
 </pre></div>
 <p></p>
 Threading that through to the execution function works by just matching
 on the correct result parameter.
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">org-babel-execute:bqn</span><span class="w"> </span><span class="p">(</span><span class="nv">body</span><span class="w"> </span><span class="nv">params</span><span class="p">)</span>
-<span class="w">  </span><span class="s">&quot;Execute a block of BQN code with org-babel.</span>
+<span class="w">  </span><span class="s">"Execute a block of BQN code with org-babel.</span>
 <span class="s">When PARAMS includes `:results repl', evaluate each line separately</span>
-<span class="s">and return all results interleaved.&quot;</span>
+<span class="s">and return all results interleaved."</span>
 <span class="w">  </span><span class="p">(</span><span class="k">let</span><span class="w"> </span><span class="p">((</span><span class="nv">result-params</span><span class="w"> </span><span class="p">(</span><span class="nf">cdr</span><span class="w"> </span><span class="p">(</span><span class="nf">assq</span><span class="w"> </span><span class="nb">:results</span><span class="w"> </span><span class="nv">params</span><span class="p">))))</span>
-<span class="w">    </span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">and</span><span class="w"> </span><span class="nv">result-params</span><span class="w"> </span><span class="p">(</span><span class="nv">string-match-p</span><span class="w"> </span><span class="s">&quot;\\brepl\\b&quot;</span><span class="w"> </span><span class="nv">result-params</span><span class="p">))</span>
+<span class="w">    </span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">and</span><span class="w"> </span><span class="nv">result-params</span><span class="w"> </span><span class="p">(</span><span class="nv">string-match-p</span><span class="w"> </span><span class="s">"\\brepl\\b"</span><span class="w"> </span><span class="nv">result-params</span><span class="p">))</span>
 <span class="w">        </span><span class="p">(</span><span class="nv">org-babel-bqn--execute-repl</span><span class="w"> </span><span class="nv">body</span><span class="p">)</span>
 <span class="w">      </span><span class="p">(</span><span class="nv">bqn-comint-evaluate-command</span><span class="w"> </span><span class="nv">body</span><span class="p">))))</span>
 </pre></div>
@@ -220,8 +220,8 @@ Executing the block results in
 
 <div class="highlight-org" style="padding-left: 1em;"><pre><span></span><span class="nn">#+RESULTS:</span>
 <span class="ow">#+begin_SRC bqn</span>
-   i←&quot;10+((5+42)+8)×(3-(24+5))&quot;
-&quot;10+((5+42)+8)×(3-(24+5))&quot;
+   i←"10+((5+42)+8)×(3-(24+5))"
+"10+((5+42)+8)×(3-(24+5))"
    (10⊸×⊸+˜´·⌽-⟜'0')¨(¯1+d×+`»⊸&lt;d←i∊'0'+↕10)⊔i
 ⟨ 10 5 42 8 3 24 5 ⟩
 <span class="ow">#+end_SRC</span>
@@ -231,8 +231,8 @@ All we have to do then is to export the results, wrapped in the right
 src block, so that the finished markdown will exactly be
 
 <div class="highlight-text" style="padding-left: 1em;"><pre><span></span>``` bqn
-   i←&quot;10+((5+42)+8)×(3-(24+5))&quot;
-&quot;10+((5+42)+8)×(3-(24+5))&quot;
+   i←"10+((5+42)+8)×(3-(24+5))"
+"10+((5+42)+8)×(3-(24+5))"
    (10⊸×⊸+˜´·⌽-⟜'0')¨(¯1+d×+`»⊸&lt;d←i∊'0'+↕10)⊔i
 ⟨ 10 5 42 8 3 24 5 ⟩
 ```
@@ -247,15 +247,15 @@ One convenience function that I ended up using a lot is to execute all
 block.
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">org-babel-bqn-execute-named-blocks</span><span class="w"> </span><span class="p">()</span>
-<span class="w">  </span><span class="s">&quot;Execute named src blocks not part of a #+RESULTS block.</span>
+<span class="w">  </span><span class="s">"Execute named src blocks not part of a #+RESULTS block.</span>
 <span class="s">This may be useful when using `:results repl', and wrapping the</span>
-<span class="s">resulting block in a BQN src block again.&quot;</span>
+<span class="s">resulting block in a BQN src block again."</span>
 <span class="w">  </span><span class="p">(</span><span class="k">interactive</span><span class="p">)</span>
 <span class="w">  </span><span class="p">(</span><span class="nv">org-babel-map-src-blocks</span><span class="w"> </span><span class="no">nil</span>
-<span class="w">    </span><span class="p">(</span><span class="nb">when</span><span class="w"> </span><span class="p">(</span><span class="k">and</span><span class="w"> </span><span class="p">(</span><span class="nf">string-equal</span><span class="w"> </span><span class="s">&quot;bqn&quot;</span><span class="w"> </span><span class="p">(</span><span class="nf">car</span><span class="w"> </span><span class="p">(</span><span class="nv">org-babel-get-src-block-info</span><span class="w"> </span><span class="ss">'no-eval</span><span class="p">)))</span>
+<span class="w">    </span><span class="p">(</span><span class="nb">when</span><span class="w"> </span><span class="p">(</span><span class="k">and</span><span class="w"> </span><span class="p">(</span><span class="nf">string-equal</span><span class="w"> </span><span class="s">"bqn"</span><span class="w"> </span><span class="p">(</span><span class="nf">car</span><span class="w"> </span><span class="p">(</span><span class="nv">org-babel-get-src-block-info</span><span class="w"> </span><span class="ss">'no-eval</span><span class="p">)))</span>
 <span class="w">               </span><span class="p">(</span><span class="nv">not</span><span class="w"> </span><span class="p">(</span><span class="k">progn</span><span class="w"> </span><span class="p">(</span><span class="nf">goto-char</span><span class="w"> </span><span class="nv">beg-block</span><span class="p">)</span>
 <span class="w">                           </span><span class="p">(</span><span class="nf">forward-line</span><span class="w"> </span><span class="mi">-1</span><span class="p">)</span>
-<span class="w">                           </span><span class="p">(</span><span class="nv">looking-at-p</span><span class="w"> </span><span class="s">&quot;#\\+RESULTS:&quot;</span><span class="p">))))</span>
+<span class="w">                           </span><span class="p">(</span><span class="nv">looking-at-p</span><span class="w"> </span><span class="s">"#\\+RESULTS:"</span><span class="p">))))</span>
 <span class="w">      </span><span class="p">(</span><span class="nf">goto-char</span><span class="w"> </span><span class="nv">beg-block</span><span class="p">)</span>
 <span class="w">      </span><span class="p">(</span><span class="nv">org-babel-execute-src-block</span><span class="p">))))</span>
 </pre></div>
@@ -314,9 +314,9 @@ add to the existing backend derivation:
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nv">org-export-define-derived-backend</span><span class="w"> </span><span class="ss">'gfm</span><span class="w"> </span><span class="ss">'md</span>
 <span class="w">  </span><span class="c1">; …</span>
 <span class="w">  </span><span class="nb">:options-alist</span>
-<span class="w">  </span><span class="o">'</span><span class="p">((</span><span class="nb">:tags</span><span class="w"> </span><span class="s">&quot;TAGS&quot;</span><span class="w"> </span><span class="no">nil</span><span class="w"> </span><span class="no">nil</span><span class="w"> </span><span class="nv">split</span><span class="p">)</span>
-<span class="w">    </span><span class="p">(</span><span class="nb">:last-modified</span><span class="w"> </span><span class="s">&quot;LAST-MODIFIED&quot;</span><span class="w"> </span><span class="no">nil</span><span class="w"> </span><span class="no">nil</span><span class="p">)</span>
-<span class="w">    </span><span class="p">(</span><span class="nb">:og-description</span><span class="w"> </span><span class="s">&quot;OG-DESCRIPTION&quot;</span><span class="w"> </span><span class="no">nil</span><span class="w"> </span><span class="no">nil</span><span class="p">))</span>
+<span class="w">  </span><span class="o">'</span><span class="p">((</span><span class="nb">:tags</span><span class="w"> </span><span class="s">"TAGS"</span><span class="w"> </span><span class="no">nil</span><span class="w"> </span><span class="no">nil</span><span class="w"> </span><span class="nv">split</span><span class="p">)</span>
+<span class="w">    </span><span class="p">(</span><span class="nb">:last-modified</span><span class="w"> </span><span class="s">"LAST-MODIFIED"</span><span class="w"> </span><span class="no">nil</span><span class="w"> </span><span class="no">nil</span><span class="p">)</span>
+<span class="w">    </span><span class="p">(</span><span class="nb">:og-description</span><span class="w"> </span><span class="s">"OG-DESCRIPTION"</span><span class="w"> </span><span class="no">nil</span><span class="w"> </span><span class="no">nil</span><span class="p">))</span>
 <span class="w">  </span><span class="nb">:translate-alist</span><span class="w"> </span><span class="o">'</span><span class="p">((</span><span class="nv">template</span><span class="w"> </span><span class="o">.</span><span class="w"> </span><span class="nv">org-gfm-template</span><span class="p">)</span>
 <span class="w">                     </span><span class="c1">; …</span>
 <span class="w">                     </span><span class="p">))</span>
@@ -347,8 +347,8 @@ The template function just slurps out the arguments we care about, and
 puts them at the very top of the document.
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">org-gfm--build-yaml</span><span class="w"> </span><span class="p">(</span><span class="nv">info</span><span class="p">)</span>
-<span class="w">  </span><span class="s">&quot;Build YAML front matter string from INFO plist.</span>
-<span class="s">Returns nil if no fields have values.&quot;</span>
+<span class="w">  </span><span class="s">"Build YAML front matter string from INFO plist.</span>
+<span class="s">Returns nil if no fields have values."</span>
 <span class="w">  </span><span class="p">(</span><span class="nv">when-let*</span><span class="w"> </span><span class="p">((</span><span class="nv">lines</span>
 <span class="w">               </span><span class="p">(</span><span class="nv">seq-keep</span>
 <span class="w">                </span><span class="p">(</span><span class="nb">lambda</span><span class="w"> </span><span class="p">(</span><span class="nv">f</span><span class="p">)</span>
@@ -356,19 +356,19 @@ puts them at the very top of the document.
 <span class="w">                              </span><span class="p">(</span><span class="nv">val</span><span class="w"> </span><span class="p">(</span><span class="nb">pcase</span><span class="w"> </span><span class="nv">f</span>
 <span class="w">                                     </span><span class="p">(</span><span class="nb">:title</span><span class="w">          </span><span class="nf">#'car</span><span class="p">)</span>
 <span class="w">                                     </span><span class="p">(</span><span class="nb">:date</span><span class="w">           </span><span class="nf">#'car</span><span class="p">)</span>
-<span class="w">                                     </span><span class="p">(</span><span class="nb">:tags</span><span class="w">           </span><span class="p">(</span><span class="nb">lambda</span><span class="w"> </span><span class="p">(</span><span class="nv">x</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nf">mapconcat</span><span class="w"> </span><span class="nf">#'identity</span><span class="w"> </span><span class="nv">x</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="p">)))</span>
+<span class="w">                                     </span><span class="p">(</span><span class="nb">:tags</span><span class="w">           </span><span class="p">(</span><span class="nb">lambda</span><span class="w"> </span><span class="p">(</span><span class="nv">x</span><span class="p">)</span><span class="w"> </span><span class="p">(</span><span class="nf">mapconcat</span><span class="w"> </span><span class="nf">#'identity</span><span class="w"> </span><span class="nv">x</span><span class="w"> </span><span class="s">" "</span><span class="p">)))</span>
 <span class="w">                                     </span><span class="p">(</span><span class="nb">:last-modified</span><span class="w">  </span><span class="nf">#'identity</span><span class="p">)</span>
 <span class="w">                                     </span><span class="p">(</span><span class="nb">:og-description</span><span class="w"> </span><span class="nf">#'identity</span><span class="p">))))</span>
-<span class="w">                    </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">&quot;%s: %s&quot;</span>
-<span class="w">                            </span><span class="p">(</span><span class="nv">string-trim</span><span class="w"> </span><span class="p">(</span><span class="nv">pp-to-string</span><span class="w"> </span><span class="nv">f</span><span class="p">)</span><span class="w"> </span><span class="s">&quot;:&quot;</span><span class="w"> </span><span class="s">&quot;\n&quot;</span><span class="p">)</span>
+<span class="w">                    </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">"%s: %s"</span>
+<span class="w">                            </span><span class="p">(</span><span class="nv">string-trim</span><span class="w"> </span><span class="p">(</span><span class="nv">pp-to-string</span><span class="w"> </span><span class="nv">f</span><span class="p">)</span><span class="w"> </span><span class="s">":"</span><span class="w"> </span><span class="s">"\n"</span><span class="p">)</span>
 <span class="w">                            </span><span class="p">(</span><span class="nf">funcall</span><span class="w"> </span><span class="nv">val</span><span class="w"> </span><span class="nv">field</span><span class="p">))))</span>
 <span class="w">                </span><span class="o">'</span><span class="p">(</span><span class="nb">:title</span><span class="w"> </span><span class="nb">:date</span><span class="w"> </span><span class="nb">:last-modified</span><span class="w"> </span><span class="nb">:tags</span><span class="w"> </span><span class="nb">:og-description</span><span class="p">))))</span>
-<span class="w">    </span><span class="p">(</span><span class="nf">concat</span><span class="w"> </span><span class="s">&quot;---\n&quot;</span><span class="w"> </span><span class="p">(</span><span class="nf">mapconcat</span><span class="w"> </span><span class="nf">#'identity</span><span class="w"> </span><span class="nv">lines</span><span class="w"> </span><span class="s">&quot;\n&quot;</span><span class="p">)</span><span class="w"> </span><span class="s">&quot;\n---\n\n&quot;</span><span class="p">)))</span>
+<span class="w">    </span><span class="p">(</span><span class="nf">concat</span><span class="w"> </span><span class="s">"---\n"</span><span class="w"> </span><span class="p">(</span><span class="nf">mapconcat</span><span class="w"> </span><span class="nf">#'identity</span><span class="w"> </span><span class="nv">lines</span><span class="w"> </span><span class="s">"\n"</span><span class="p">)</span><span class="w"> </span><span class="s">"\n---\n\n"</span><span class="p">)))</span>
 
 <span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">org-gfm-template</span><span class="w"> </span><span class="p">(</span><span class="nv">contents</span><span class="w"> </span><span class="nv">info</span><span class="p">)</span>
-<span class="w">  </span><span class="s">&quot;Return complete document string after GFM conversion.</span>
+<span class="w">  </span><span class="s">"Return complete document string after GFM conversion.</span>
 <span class="s">CONTENTS is the transcoded contents string.  INFO is a plist holding</span>
-<span class="s">export options.&quot;</span>
+<span class="s">export options."</span>
 <span class="w">  </span><span class="p">(</span><span class="nf">concat</span><span class="w"> </span><span class="p">(</span><span class="nv">org-gfm--build-yaml</span><span class="w"> </span><span class="nv">info</span><span class="p">)</span><span class="w"> </span><span class="nv">contents</span><span class="p">))</span>
 </pre></div>
 <h3 id="footnotes">Footnotes<a href="#footnotes" class="floatleft sec-link">§</a></h3>
@@ -381,7 +381,7 @@ First of all, by default the label of an Org footnote, which looks like
 <code>[fn:1]</code>, will not get translated to a <span class="small-caps">gfm</span>-style <code>[^1]</code>, but directly
 into <span class="small-caps">html</span>:
 
-<div class="highlight-text" style="padding-left: 1em;"><pre><span></span>&lt;sup&gt;&lt;a id=&quot;fnr.1&quot; class=&quot;footref&quot; href=&quot;#fn.1&quot; role=&quot;doc-backlink&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;
+<div class="highlight-text" style="padding-left: 1em;"><pre><span></span>&lt;sup&gt;&lt;a id="fnr.1" class="footref" href="#fn.1" role="doc-backlink"&gt;1&lt;/a&gt;&lt;/sup&gt;
 </pre></div>
 <p></p>
 To fix this, we just need to add <code>(footnote-reference . org-gfm-footnote-reference)</code> to the translate alist of our backend,
@@ -389,9 +389,9 @@ where the mentioned function just gets the footnote number and
 translates it:
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">org-gfm-footnote-reference</span><span class="w"> </span><span class="p">(</span><span class="nv">footnote-reference</span><span class="w"> </span><span class="nv">_contents</span><span class="w"> </span><span class="nv">info</span><span class="p">)</span>
-<span class="w">  </span><span class="s">&quot;Transcode a FOOTNOTE-REFERENCE element into GFM format.</span>
-<span class="s">_CONTENTS is nil.  INFO is a plist holding contextual information.&quot;</span>
-<span class="w">  </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">&quot;[^%d]&quot;</span><span class="w"> </span><span class="p">(</span><span class="nv">org-export-get-footnote-number</span><span class="w"> </span><span class="nv">footnote-reference</span><span class="w"> </span><span class="nv">info</span><span class="p">)))</span>
+<span class="w">  </span><span class="s">"Transcode a FOOTNOTE-REFERENCE element into GFM format.</span>
+<span class="s">_CONTENTS is nil.  INFO is a plist holding contextual information."</span>
+<span class="w">  </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">"[^%d]"</span><span class="w"> </span><span class="p">(</span><span class="nv">org-export-get-footnote-number</span><span class="w"> </span><span class="nv">footnote-reference</span><span class="w"> </span><span class="nv">info</span><span class="p">)))</span>
 </pre></div>
 <p></p>
 While I do want the content of the footnotes to be there at the end of
@@ -400,14 +400,14 @@ exporting will grab and move them anyways. Thus, I adjusted the already
 existing <code>org-gfm-footnote-section</code> to
 
 <div class="highlight-emacs-lisp" style="padding-left: 1em;"><pre><span></span><span class="p">(</span><span class="nb">defun</span><span class="w"> </span><span class="nv">org-gfm-footnote-section</span><span class="w"> </span><span class="p">(</span><span class="nv">info</span><span class="p">)</span>
-<span class="w">  </span><span class="s">&quot;Format the footnote section.</span>
-<span class="s">INFO is a plist used as a communication channel.&quot;</span>
+<span class="w">  </span><span class="s">"Format the footnote section.</span>
+<span class="s">INFO is a plist used as a communication channel."</span>
 <span class="w">  </span><span class="p">(</span><span class="nv">and-let*</span><span class="w"> </span><span class="p">((</span><span class="nv">fn-alist</span><span class="w"> </span><span class="p">(</span><span class="nv">org-export-collect-footnote-definitions</span><span class="w"> </span><span class="nv">info</span><span class="p">)))</span>
-<span class="w">    </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">&quot;%s\n&quot;</span>
+<span class="w">    </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">"%s\n"</span>
 <span class="w">            </span><span class="p">(</span><span class="nf">mapconcat</span><span class="w"> </span><span class="p">(</span><span class="nv">pcase-lambda</span><span class="w"> </span><span class="p">(</span><span class="o">`</span><span class="p">(</span><span class="o">,</span><span class="nv">n</span><span class="w"> </span><span class="o">,</span><span class="nv">_type</span><span class="w"> </span><span class="o">,</span><span class="nv">def</span><span class="p">))</span>
-<span class="w">                         </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">&quot;[^%d]: %s&quot;</span><span class="w"> </span><span class="nv">n</span><span class="w"> </span><span class="p">(</span><span class="nv">org-trim</span><span class="w"> </span><span class="p">(</span><span class="nv">org-export-data</span><span class="w"> </span><span class="nv">def</span><span class="w"> </span><span class="nv">info</span><span class="p">))))</span>
+<span class="w">                         </span><span class="p">(</span><span class="nf">format</span><span class="w"> </span><span class="s">"[^%d]: %s"</span><span class="w"> </span><span class="nv">n</span><span class="w"> </span><span class="p">(</span><span class="nv">org-trim</span><span class="w"> </span><span class="p">(</span><span class="nv">org-export-data</span><span class="w"> </span><span class="nv">def</span><span class="w"> </span><span class="nv">info</span><span class="p">))))</span>
 <span class="w">                       </span><span class="nv">fn-alist</span>
-<span class="w">                       </span><span class="s">&quot;\n\n&quot;</span><span class="p">))))</span>
+<span class="w">                       </span><span class="s">"\n\n"</span><span class="p">))))</span>
 </pre></div>
 <p></p>
 This is called in <code>org-gfm-inner-template</code><span class="nowrap">—</span>the function that stitches

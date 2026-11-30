@@ -161,7 +161,7 @@ If you’re using this, you can ignore the rest of this section.
 One thing that MathJax does <em>very</em> well is its pixel-perfect alignment of LaTeX fragments.
 In contrast, the default alignment is really rather bad.
 It can, however, be somewhat improved by using <span class="small-caps">css</span> to vertically centre the image:
-<div class="highlight-css" style="padding-left: 1em;"><pre><span></span><span class="nt">img</span><span class="o">[</span><span class="nt">src</span><span class="o">*=</span><span class="s2">&quot;latex&quot;</span><span class="o">]</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight-css" style="padding-left: 1em;"><pre><span></span><span class="nt">img</span><span class="o">[</span><span class="nt">src</span><span class="o">*=</span><span class="s2">"latex"</span><span class="o">]</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="k">vertical-align</span><span class="p">:</span><span class="w"> </span><span class="kc">middle</span><span class="p">;</span>
 <span class="p">}</span>
 </pre></div>
@@ -219,23 +219,23 @@ My <code>svgCommands</code> settings look like this:<!--
 In case you are not bound by these <span class="nowrap">restrictions—</span>or more adventurous than <span class="nowrap">me—</span>I would recommend you use lualatex instead.<span class="sidenote-close">]]</span></div><!--
 -->
 
-<div class="highlight-text" style="padding-left: 1em;"><pre><span></span> &quot;svgCommands&quot;: [
+<div class="highlight-text" style="padding-left: 1em;"><pre><span></span> "svgCommands": [
       [
-          &quot;latex&quot;,
-          &quot;-interaction=nonstopmode&quot;,
-          &quot;tmp.tex&quot;
+          "latex",
+          "-interaction=nonstopmode",
+          "tmp.tex"
       ],
       [
-          &quot;dvisvgm&quot;,
-          &quot;--page=1-&quot;,
-          &quot;--optimize&quot;,
-          &quot;--clipjoin&quot;,
-          &quot;--relative&quot;,
-          &quot;--bbox=preview&quot;,
-          &quot;--no-fonts&quot;,
-          &quot;tmp.dvi&quot;,
-          &quot;-o&quot;,
-          &quot;tmp.svg&quot;
+          "dvisvgm",
+          "--page=1-",
+          "--optimize",
+          "--clipjoin",
+          "--relative",
+          "--bbox=preview",
+          "--no-fonts",
+          "tmp.dvi",
+          "-o",
+          "tmp.svg"
       ]
   ]
 </pre></div>
